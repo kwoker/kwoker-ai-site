@@ -81,7 +81,7 @@ export function Lab({ locale }: { locale: AppLocale }) {
         <h2 className="text-4xl font-black">
           {message('lab_section_title' as 'lab_section_title', locale)}
         </h2>
-        <p className="mt-4 max-w-[60ch] text-lg leading-7 text-ink/75">
+        <p className="mt-4 max-w-[60ch] text-lg leading-7 text-muted-foreground">
           {message(
             'lab_section_description' as 'lab_section_description',
             locale
@@ -97,7 +97,7 @@ export function Lab({ locale }: { locale: AppLocale }) {
             />
           ))}
         </div>
-        <p className="mt-8 max-w-[60ch] text-sm leading-6 text-ink/60">
+        <p className="mt-8 max-w-[60ch] text-sm leading-6 text-muted-foreground">
           {message('lab_section_note' as 'lab_section_note', locale)}
         </p>
       </Container>
