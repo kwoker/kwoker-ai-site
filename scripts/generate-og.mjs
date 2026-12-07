@@ -3,8 +3,10 @@
  * 发版前更新 OG 图上的「开站第 N 天」徽标，并用 Chrome headless 重绘 og.png。
  * 幂等：替换旧天数或占位符；失败时保留现有 og.png，不阻塞部署。
  */
-import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const SITE_BIRTH = '2026-12-07';
 const svgPath = 'public/og.svg';
@@ -36,18 +38,29 @@ try {
     console.log(`og: 未找到 Chrome，保留现有 og.png（${age}）`);
     process.exit(0);
   }
-  execFileSync(
+  const before = existsSync(pngPath) ? statSync(pngPath).mtimeMs : 0;
+  const profile = mkdtempSync(join(tmpdir(), 'og-chrome-'));
+  const result = spawnSync(
     chrome,
     [
       '--headless=new',
       '--disable-gpu',
       '--hide-scrollbars',
+      '--no-first-run',
+      `--user-data-dir=${profile}`,
+      '--virtual-time-budget=4000',
       `--screenshot=${pngPath}`,
       '--window-size=1200,630',
       `file://${process.cwd()}/${svgPath}`,
     ],
-    { stdio: 'inherit' }
+    { stdio: 'ignore' }
   );
+  const written = existsSync(pngPath) && statSync(pngPath).mtimeMs > before;
+  if (!written) {
+    throw new Error(
+      `Chrome 未产出 og.png（exit=${result.status ?? 'signal'}）`
+    );
+  }
   console.log(`og: og.png 已更新（${age}）`);
 } catch (error) {
   console.log(`og: 生成失败，保留现有 og.png：${error?.message ?? error}`);
