@@ -1,3 +1,4 @@
+import { beijingDateKey } from '@/lib/build-info';
 import type { AppLocale } from '@/lib/locale';
 
 /**
@@ -29,7 +30,10 @@ const dailyLines: Record<AppLocale, readonly string[]> = {
 };
 
 export function dailyLine(locale: AppLocale, builtAtIso: string): string {
-  const day = Math.floor(new Date(builtAtIso).getTime() / 86400000);
+  // 按北京时间的「日期」取模（我们只用北京时间）。
+  const day = Math.floor(
+    Date.parse(`${beijingDateKey(builtAtIso)}T00:00:00+08:00`) / 86400000
+  );
   const lines = dailyLines[locale];
   return lines[day % lines.length] ?? lines[0] ?? '';
 }

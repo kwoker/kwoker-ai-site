@@ -22,9 +22,48 @@ const fallback: BuildInfo = {
 export const buildInfo: BuildInfo =
   typeof __BUILD_INFO__ === 'undefined' ? fallback : __BUILD_INFO__;
 
-/** 自 siteBirth（含当天）起，到 now 为止经过的天数，最少 1 天。 */
+const BEIJING = 'Asia/Shanghai';
+
+/** ISO 时间换算成北京时间（我们只用北京时间）的年月日时分。 */
+export function beijingParts(iso: string | Date): {
+  y: number;
+  m: number;
+  d: number;
+  hh: number;
+  mm: number;
+} {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: BEIJING,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(new Date(iso));
+  const get = (type: string) =>
+    Number(parts.find((p) => p.type === type)?.value ?? 0);
+  const hh = get('hour') % 24; // 部分 ICU 会把午夜输出成 24
+  return {
+    y: get('year'),
+    m: get('month'),
+    d: get('day'),
+    hh,
+    mm: get('minute'),
+  };
+}
+
+/** 北京时间的 YYYY-MM-DD，用于按「天」取模或比对日期。 */
+export function beijingDateKey(iso: string | Date): string {
+  const { y, m, d } = beijingParts(iso);
+  return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+
+/** 自 siteBirth（含当天，按北京时间）到 now 的天数，最少 1 天。 */
 export function daysSinceBirth(now: string | Date = buildInfo.builtAt): number {
-  const start = new Date(`${buildInfo.siteBirth}T00:00:00Z`).getTime();
-  const end = new Date(now).getTime();
-  return Math.max(1, Math.floor((end - start) / 86400000) + 1);
+  const diff =
+    (Date.parse(`${beijingDateKey(now)}T00:00:00+08:00`) -
+      Date.parse(`${buildInfo.siteBirth}T00:00:00+08:00`)) /
+    86400000;
+  return Math.max(1, diff + 1);
 }

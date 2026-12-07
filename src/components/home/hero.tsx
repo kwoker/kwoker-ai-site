@@ -4,18 +4,33 @@ import { BrutalCard } from '@/components/ui/brutal-card';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Tag } from '@/components/ui/tag';
 import { websiteConfig } from '@/config/website';
-import { buildInfo, daysSinceBirth } from '@/lib/build-info';
+import { beijingParts, buildInfo, daysSinceBirth } from '@/lib/build-info';
 import { type AppLocale, message } from '@/lib/locale';
+
+const MONTHS_EN = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+] as const;
 
 /** 此刻卡片的四行真数据：标签来自语言文件，数值构建时算出。 */
 function boardStats(locale: AppLocale) {
-  const builtAt = new Date(buildInfo.builtAt);
+  const b = beijingParts(buildInfo.builtAt); // 只用北京时间
   const pad = (n: number) => String(n).padStart(2, '0');
   const stamp =
     locale === 'zh'
-      ? `${builtAt.getUTCMonth() + 1}月${builtAt.getUTCDate()}日 ${pad(builtAt.getUTCHours())}:${pad(builtAt.getUTCMinutes())}`
-      : `${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][builtAt.getUTCMonth()]} ${builtAt.getUTCDate()}, ${pad(builtAt.getUTCHours())}:${pad(builtAt.getUTCMinutes())}`;
-  const days = daysSinceBirth(builtAt);
+      ? `${b.m}月${b.d}日 ${pad(b.hh)}:${pad(b.mm)}`
+      : `${MONTHS_EN[b.m - 1]} ${b.d}, ${pad(b.hh)}:${pad(b.mm)}`;
+  const days = daysSinceBirth(buildInfo.builtAt);
   return [
     {
       label: message('hero_board_stat_build', locale),
