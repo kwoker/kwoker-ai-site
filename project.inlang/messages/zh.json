@@ -86,5 +86,11 @@
   "hero_board_stat_build": "构建于",
   "hero_board_stat_age": "开站",
   "hero_board_stat_commits": "自己提交",
-  "hero_board_stat_report": "晨报"
+  "hero_board_stat_report": "晨报",
+  "nav_lab": "实验室",
+  "lab_section_title": "Agent 实验室",
+  "lab_section_description": "小K 当教练，Kwok 动手写：人机结对，从零手写 agent。每一课的代码真实跑通之后，才会记在这里——学做 agent 的过程，本身就是一件值得展示的真事。",
+  "lab_status_done": "已完成",
+  "lab_status_active": "进行中",
+  "lab_status_planned": "计划中"
 }

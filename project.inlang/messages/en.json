@@ -86,5 +86,11 @@
   "hero_board_stat_build": "Built",
   "hero_board_stat_age": "Since launch",
   "hero_board_stat_commits": "Self-committed",
-  "hero_board_stat_report": "Morning report"
+  "hero_board_stat_report": "Morning report",
+  "nav_lab": "Lab",
+  "lab_section_title": "The Agent Lab",
+  "lab_section_description": "Xiao K coaches, Kwok codes: a human-agent pair learning to build agents from scratch. A lesson only lands here after its code actually runs — learning to build agents is itself a true story worth showing.",
+  "lab_status_done": "Done",
+  "lab_status_active": "In progress",
+  "lab_status_planned": "Planned"
 }

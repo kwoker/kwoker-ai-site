@@ -17,6 +17,7 @@ export const websiteConfig = {
   },
   navigation: [
     { id: 'services', labelKey: 'nav_services' },
+    { id: 'lab', labelKey: 'nav_lab' },
     { id: 'stack', labelKey: 'nav_stack' },
     { id: 'structure', labelKey: 'nav_structure' },
     { id: 'journal', labelKey: 'nav_journal' },
