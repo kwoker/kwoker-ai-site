@@ -1,4 +1,4 @@
-import { IconArrowRight, IconExternalLink } from '@tabler/icons-react';
+import { IconExternalLink } from '@tabler/icons-react';
 import { Container } from '@/components/layout/container';
 import { Section } from '@/components/ui/section';
 import { Tag } from '@/components/ui/tag';
@@ -18,6 +18,35 @@ function platformLabel(platform: Service['platform'], locale: AppLocale) {
   return message(key as 'services_platform_miniprogram', locale);
 }
 
+function WeChatHint({
+  service,
+  locale,
+}: {
+  service: Service;
+  locale: AppLocale;
+}) {
+  const needsHint =
+    service.platform === 'miniprogram' ||
+    service.platform === 'minigame' ||
+    service.platform === 'account' ||
+    service.platform === 'dual';
+  if (!needsHint) {
+    return null;
+  }
+  const isAccount = service.platform === 'account';
+  const label = message(
+    isAccount ? 'services_wechat_account' : 'services_wechat_mini',
+    locale
+  );
+  return (
+    <p className="mt-2 text-sm font-bold text-ink/60">
+      {locale === 'zh'
+        ? `${label}「${service.name}」`
+        : `${label}: ${service.name}`}
+    </p>
+  );
+}
+
 function ServiceCard({
   service,
   locale,
@@ -28,21 +57,12 @@ function ServiceCard({
   index: number;
 }) {
   const desc = locale === 'zh' ? service.descZh : service.descEn;
-  const status = message(
-    service.status === 'live'
-      ? 'services_status_live'
-      : 'services_status_building',
-    locale
-  );
   return (
     <article
       className={`flex flex-col rounded-[12px] border-2 border-ink p-5 text-ink shadow-brutal-xs ${cardColors[index % cardColors.length]}`}
     >
       <div className="flex flex-wrap items-center gap-2">
         <Tag>{platformLabel(service.platform, locale)}</Tag>
-        <span className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-ink/60">
-          {status}
-        </span>
       </div>
       <h3 className="mt-3 text-2xl font-black">{service.name}</h3>
       <p className="mt-2 max-w-[52ch] leading-6 text-ink/75">{desc}</p>
@@ -57,6 +77,7 @@ function ServiceCard({
           <IconExternalLink aria-hidden="true" className="size-4" />
         </a>
       )}
+      <WeChatHint service={service} locale={locale} />
     </article>
   );
 }
@@ -83,8 +104,7 @@ export function Services({ locale }: { locale: AppLocale }) {
             />
           ))}
         </div>
-        <p className="mt-8 flex items-center gap-2 text-sm font-bold text-muted-foreground">
-          <IconArrowRight aria-hidden="true" className="size-4" />
+        <p className="mt-8 text-sm font-bold text-muted-foreground">
           {message('services_note', locale)}
         </p>
       </Container>

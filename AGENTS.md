@@ -16,7 +16,8 @@ surface unless the owner explicitly changes the product scope.
 - Maintenance journal entries: `src/content/journal.ts` (both languages must
   be filled; never invent facts)
 - Service matrix entries: `src/content/services.ts` (platforms, descriptions,
-  and URLs verified against each repository; update when projects change)
+  and URLs verified against each repository or confirmed by the owner;
+  everything is live, mini programs are found by WeChat search)
 - Theme tokens: `src/styles.css`
 - Route surface: `src/routes/` — `/` (zh, default), `/en`, `/journal`,
   `/en/journal`, SEO endpoints
