@@ -1,7 +1,7 @@
 export const websiteConfig = {
   name: 'TanStarter Lite',
   description: 'A minimal multilingual website starter for Cloudflare Workers.',
-  url: null as string | null,
+  url: 'https://ai.kwoker.com' as string | null,
   repository: 'https://github.com/MkFastHQ/mkfast-lite',
   defaultTheme: 'system' as const,
   themeStorageKey: 'tanstarter-lite-theme',

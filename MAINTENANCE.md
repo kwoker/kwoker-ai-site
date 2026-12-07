@@ -6,7 +6,7 @@
 
 - 上游：https://github.com/MkFastHQ/mkfast-lite（TanStarter Lite，多语言落地页模板）
 - 本地仓库：`/Users/kwok/project/我的项目/mkfast-lite`，以本地定制为准
-- 线上：https://tanstarter-lite.xiangbiaoguo.workers.dev （Cloudflare Workers，`workers_dev` 开启）
+- 线上：https://ai.kwoker.com （Cloudflare Workers 自定义域名，用户 2026-12-07 指定）；备用 https://tanstarter-lite.xiangbiaoguo.workers.dev（本机直连被墙）
 - 技术栈：React 19 + TanStack Start/Router + Tailwind v4 + Paraglide，无数据库/密钥绑定
 
 ## 修改流程（每次变更必须走完）
@@ -19,13 +19,19 @@
 
 ## 验证注意
 
-本机直连 `workers.dev` 被墙（DNS 污染），验证必须走本地代理：
+生产域名 `ai.kwoker.com` 本机可直连（域名在 Cloudflare 托管，无墙）。验证四入口：
+
+```bash
+for p in / /zh /robots.txt /sitemap.xml; do curl -s -o /dev/null -w "$p => %{http_code}\n" https://ai.kwoker.com$p; done
+```
+
+备用域名 `workers.dev` 本机直连被墙（DNS 污染），需走本地代理：
 
 ```bash
 curl -s -x http://127.0.0.1:7897 https://tanstarter-lite.xiangbiaoguo.workers.dev/
 ```
 
-检查 `/`、`/zh`、`/robots.txt`、`/sitemap.xml` 均 200。
+绑定关系记录在 `wrangler.jsonc` 的 `routes`（`custom_domain: true`）。注意：AGENTS.md「不提交自定义域名」是上游公开模板的卫生规则；本仓库是用户私有部署 fork，用户已明确指定生产域名，故该规则在本仓库不再适用（账号 ID 与凭据仍然不提交）。
 
 ## 定期任务（助手负责）
 

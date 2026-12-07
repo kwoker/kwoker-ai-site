@@ -31,20 +31,21 @@ describe('TanStarter Lite core contracts', () => {
     expect(styles).toContain(`--yellow: ${websiteConfig.colors.theme};`);
   });
 
-  it('builds absolute metadata from the configured or request origin', () => {
-    expect(siteOrigin('https://example.com/')).toBe('https://example.com');
+  it('prefers the configured production origin over the request origin', () => {
+    expect(websiteConfig.url).toBe('https://ai.kwoker.com');
+    expect(siteOrigin('https://example.com/')).toBe('https://ai.kwoker.com');
     expect(absoluteSiteUrl('/zh', 'https://example.com')).toBe(
-      'https://example.com/zh'
+      'https://ai.kwoker.com/zh'
     );
 
     const head = homeHead('en', 'https://example.com');
     expect(head.links[0]).toEqual({
       rel: 'canonical',
-      href: 'https://example.com/',
+      href: 'https://ai.kwoker.com/',
     });
     expect(head.meta).toContainEqual({
       property: 'og:image',
-      content: 'https://example.com/og.png',
+      content: 'https://ai.kwoker.com/og.png',
     });
   });
 
