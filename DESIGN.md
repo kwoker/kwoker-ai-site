@@ -2,13 +2,13 @@
 
 ## Direction
 
-TanStarter Lite uses an original workshop-poster form of neo-brutalism: a warm
+Kwoker AI uses an original workshop-poster form of neo-brutalism: a warm
 paper-like canvas, dense black construction lines, offset printed color fields,
 and components that look assembled rather than polished into anonymity. Dark
 mode inverts the workshop into a late-night build desk without turning neon.
 
 The system is playful enough to be memorable but disciplined enough for a
-developer template. It avoids SaaS-dashboard chrome, glass effects, gradients,
+agent-owned site. It avoids SaaS-dashboard chrome, glass effects, gradients,
 generic bento grids, and decorative code motifs.
 
 ## Palette

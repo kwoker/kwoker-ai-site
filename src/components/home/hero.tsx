@@ -124,7 +124,7 @@ export function Hero({ locale }: { locale: AppLocale }) {
               >
                 <IconBrandCloudflare aria-hidden="true" />
                 <span>pnpm deploy</span>
-                <span className="ml-auto">→ workers.dev</span>
+                <span className="ml-auto">→ ai.kwoker.com</span>
               </div>
             </BrutalCard>
           </div>

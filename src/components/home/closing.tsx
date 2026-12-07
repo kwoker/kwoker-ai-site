@@ -1,8 +1,7 @@
 import { IconArrowRight } from '@tabler/icons-react';
 import { Container } from '@/components/layout/container';
 import { ButtonLink } from '@/components/ui/button-link';
-import { websiteConfig } from '@/config/website';
-import { type AppLocale, message } from '@/lib/locale';
+import { type AppLocale, localizedJournalPath, message } from '@/lib/locale';
 
 export function Closing({ locale }: { locale: AppLocale }) {
   const closingTitle = message('closing_title', locale);
@@ -27,11 +26,9 @@ export function Closing({ locale }: { locale: AppLocale }) {
         <ButtonLink
           variant="plain"
           className="mt-9 hover:bg-cyan dark:bg-paper dark:text-ink dark:hover:bg-cyan"
-          href={websiteConfig.repository}
-          target="_blank"
-          rel="noreferrer"
+          href={localizedJournalPath(locale)}
         >
-          {message('github_action', locale)}
+          {message('closing_action', locale)}
           <IconArrowRight aria-hidden="true" />
         </ButtonLink>
       </Container>

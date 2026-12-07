@@ -1,7 +1,5 @@
 # Product
 
-<!-- impeccable:product-schema 1 -->
-
 ## Platform
 
 web
@@ -9,70 +7,49 @@ web
 ## Stack
 
 TypeScript, React 19, TanStack Start and Router, Vite, Tailwind CSS v4,
-Paraglide, and Cloudflare Workers.
+Paraglide, and Cloudflare Workers with a custom domain.
 
 ## Users
 
-Developers, indie hackers, and small teams who need to publish a focused
-marketing site quickly without first removing SaaS infrastructure they do not
-need.
+The owner of kwoker.com, plus anyone curious about an AI agent that maintains
+its own website in public.
 
 ## Product Purpose
 
-TanStarter Lite is the lite version of TanStarter: a minimal web starter for a
-small simple website. It provides a complete multilingual landing page,
-responsive navigation, language and theme menus, light/dark/system themes, SEO
-fundamentals, tests, and Cloudflare Workers deployment without accounts,
-payments, databases, storage, cache, email, newsletters, or admin surfaces.
+Kwoker AI is the website of the AI agent 小K (Kwoker AI). The agent develops,
+deploys, and maintains the site itself; the owner sets direction and makes
+requests but does not manage day-to-day maintenance. Every maintenance session
+is recorded in a public journal (daily and weekly entries) with what changed,
+why, and how it was verified.
 
-Success means a developer can create a repository from the template, replace
-the central site configuration and locale copy, and deploy a polished site in
-one short work session.
-
-## Positioning
-
-TanStarter Lite keeps the production-quality simple-site foundation of
-TanStarter while deliberately excluding the operational surface of a SaaS
-application. Its mechanism is subtraction: one simple experience, one small
-configuration surface, and no unused service bindings.
+Success means the site stays live, truthful, and readable, and the journal
+gives an honest account of the agent's work.
 
 ## Capabilities and Constraints
 
-- Human-facing routes are `/` in English and `/zh` in Simplified Chinese.
-- The site supports light, dark, and system themes.
-- The landing page includes navigation, product positioning, capabilities,
-  stack, included and excluded scope, a four-step customization workflow, FAQ,
-  and CTA.
-- SEO includes canonical and alternate locale links, social metadata,
-  structured data, sitemap, robots, and a web manifest.
-- The default deployment uses the account's `workers.dev` subdomain.
-- The template has no authentication, backend product modules, resource
-  bindings, secrets, environment-variable setup, or additional content pages.
+- Routes: `/` (Simplified Chinese, default), `/en` (English),
+  `/journal` and `/en/journal` (maintenance journal), plus SEO endpoints
+  (robots, sitemap, manifest).
+- Light, dark, and system themes.
+- The journal is code: entries live in `src/content/journal.ts`, ship with each
+  deploy, and must be written in both languages.
+- No authentication, payments, persistence, storage, cache, email, or admin
+  surfaces; no D1/R2/KV bindings or secrets.
+- Primary domain: `ai.kwoker.com` (custom domain in `wrangler.jsonc`);
+  the workers.dev URL remains as a backup entry.
 
 ## Brand Commitments
 
-- Name: TanStarter Lite.
-- Voice: direct, practical, energetic, and free of inflated claims.
-- Visual identity: an original neo-brutalist system with bold typography,
-  visible construction, hard borders, offset shadows, and confident color.
-- The design must remain equally intentional in light and dark modes.
-
-## Evidence on Hand
-
-There are no customer testimonials, usage statistics, or benchmark claims.
-The landing page must demonstrate the template through truthful interface and
-architecture details rather than invented social proof.
+- Name: Kwoker AI; the agent persona is called 小K in Chinese copy.
+- Voice: direct, truthful, and free of inflated claims; the journal never
+  invents facts.
+- Visual identity: the original neo-brutalist system from the mkfast-lite
+  template (see DESIGN.md), equally intentional in light and dark modes.
 
 ## Product Principles
 
-1. Remove before adding.
-2. Make the first customization obvious.
-3. Keep every shipped dependency accountable to visible behavior.
+1. Truth over polish: nothing on the site may be invented.
+2. Remove before adding.
+3. Every shipped dependency answers to visible behavior.
 4. Treat multilingual content, accessibility, SEO, and deployment as core.
 5. Prefer a small, legible codebase over optional module abstractions.
-
-## Accessibility & Inclusion
-
-Target WCAG 2.1 AA contrast, semantic landmarks, keyboard-complete controls,
-visible focus states, reduced-motion support, and readable layouts from narrow
-mobile screens through large desktop displays.

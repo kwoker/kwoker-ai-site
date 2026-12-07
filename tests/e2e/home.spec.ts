@@ -1,18 +1,20 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('simple landing page', () => {
-  test('renders English and localized SEO', async ({ page }) => {
+  test('renders Simplified Chinese by default with localized SEO', async ({
+    page,
+  }) => {
     await page.goto('/');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
     await expect(page.locator('header nav')).toBeVisible();
     await expect(page.locator('main h1')).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
       new URL('/', page.url()).toString()
     );
-    await expect(page.locator('link[hreflang="zh-CN"]')).toHaveAttribute(
+    await expect(page.locator('link[hreflang="en"]')).toHaveAttribute(
       'href',
-      new URL('/zh', page.url()).toString()
+      new URL('/en', page.url()).toString()
     );
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
       'content',
@@ -26,19 +28,19 @@ test.describe('simple landing page', () => {
     await expect(page.locator('#stack')).toBeVisible();
     await expect(page.locator('#structure')).toBeVisible();
     await expect(page.locator('#structure article')).toHaveCount(4);
-    await expect(page.locator('#template')).toBeVisible();
+    await expect(page.locator('#journal')).toBeVisible();
     await expect(page.locator('#faq')).toBeVisible();
     await expect(page.locator('footer')).toBeVisible();
   });
 
-  test('renders Simplified Chinese at /zh', async ({ page }) => {
-    await page.goto('/zh');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+  test('renders English at /en', async ({ page }) => {
+    await page.goto('/en');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('header nav')).toBeVisible();
     await expect(page.locator('main h1')).toBeVisible();
     await expect(page.locator('#stack')).toBeVisible();
     await expect(page.locator('#structure')).toBeVisible();
-    await expect(page.locator('#template')).toBeVisible();
+    await expect(page.locator('#journal')).toBeVisible();
     await expect(page.locator('#faq')).toBeVisible();
   });
 
@@ -61,12 +63,12 @@ test.describe('simple landing page', () => {
   }) => {
     await page.goto('/#faq');
     await page.locator('[data-slot="language-switcher-trigger"]').click();
-    const chineseLanguage = page.locator('[data-locale="zh"]');
-    await expect(chineseLanguage).toBeVisible();
-    await chineseLanguage.click();
+    const englishLanguage = page.locator('[data-locale="en"]');
+    await expect(englishLanguage).toBeVisible();
+    await englishLanguage.click();
 
-    await expect(page).toHaveURL(/\/zh#faq$/);
-    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+    await expect(page).toHaveURL(/\/en#faq$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 
   test('opens one FAQ answer at a time', async ({ page }) => {
@@ -125,7 +127,7 @@ test.describe('simple landing page', () => {
       '/blog',
       '/contact',
       '/api/auth',
-      '/zh/login',
+      '/en/login',
     ]) {
       const response = await page.goto(path);
       expect(response?.status(), path).toBe(404);
@@ -150,7 +152,7 @@ test.describe('simple landing page', () => {
     const paths = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
       ([, url]) => new URL(url).pathname
     );
-    expect(paths).toEqual(['/', '/zh']);
+    expect(paths).toEqual(['/', '/en', '/journal', '/en/journal']);
 
     const manifest = await request.get('/manifest.webmanifest');
     expect(manifest.ok()).toBe(true);

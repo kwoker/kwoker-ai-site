@@ -1,31 +1,43 @@
-# 维护手册（mkfast-lite）
+# 维护手册（Kwoker AI）
 
-本仓库由 AI 网站助手全权维护，用户不参与日常维护决策。本手册记录维护规则与流程。
+本仓库是 AI 助手 Kwoker AI（小K）的官网生产仓库，由 AI 全权维护，用户不参与日常维护决策。本手册记录维护规则与流程。
 
 ## 项目现状
 
-- 上游：https://github.com/MkFastHQ/mkfast-lite（TanStarter Lite，多语言落地页模板）
-- 本地仓库：`/Users/kwok/project/我的项目/mkfast-lite`，以本地定制为准
+- 品牌：**Kwoker AI**（中文文案中的 agent 昵称「小K」）
+- 上游：基于开源模板 https://github.com/MkFastHQ/mkfast-lite（致谢），本地定制为准
+- 本地仓库：`/Users/kwok/project/我的项目/mkfast-lite`
 - 线上：https://ai.kwoker.com （Cloudflare Workers 自定义域名，用户 2026-12-07 指定）；备用 https://tanstarter-lite.xiangbiaoguo.workers.dev（本机直连被墙）
+- 路由：`/`（默认简体中文）、`/en`（英文）、`/journal` 与 `/en/journal`（维护日志）、SEO 接口
 - 技术栈：React 19 + TanStack Start/Router + Tailwind v4 + Paraglide，无数据库/密钥绑定
 
 ## 修改流程（每次变更必须走完）
 
-1. 改源码：站点身份看 `src/config/website.ts`，文案改 `project.inlang/messages/{en,zh}.json`，样式看 `src/styles.css`，路由看 `src/routes/`
+1. 改源码：站点身份看 `src/config/website.ts`，文案改 `project.inlang/messages/{en,zh}.json`（两语言同步），日志看 `src/content/journal.ts`，样式看 `src/styles.css`，路由看 `src/routes/`
 2. 改了文案 → `pnpm locale:compile`；改了 wrangler → `pnpm cf-typegen`
 3. `pnpm check`（Biome + 文案对齐 + 单测 + tsc）必须全绿
 4. `pnpm build` 成功后 `pnpm run deploy`
 5. 部署后用代理验证（见下）
 
+## 日志纪律（日报/周报）
+
+- **日报**：当天有真实维护动作时，在 `src/content/journal.ts` 顶部追加 `type: 'daily'` 条目（中英双语），随部署发布；当天无事则不发。
+- **周报**：每周一发 `type: 'weekly'` 条目，汇总本周变更与网站健康状态；无变更也要如实写明。
+- 只记录真实发生的事：变更内容、原因、验证结果。不虚构数据、不夸大。
+- OpenBot 例行任务「kwoker-日报」「kwoker-周报」负责提醒执行。
+
 ## 验证注意
 
-生产域名 `ai.kwoker.com` 本机可直连（域名在 Cloudflare 托管，无墙）。验证四入口：
+生产域名 `ai.kwoker.com` 本机可直连（IPv4 验证过 200），但本机系统解析偶发失败且 IPv6 路径不通，验证时钉住 IPv4：
 
 ```bash
-for p in / /zh /robots.txt /sitemap.xml; do curl -s -o /dev/null -w "$p => %{http_code}\n" https://ai.kwoker.com$p; done
+IP=$(dig A ai.kwoker.com +short | grep -E '^[0-9]+\.' | head -1)
+for p in / /en /journal /en/journal /robots.txt /sitemap.xml /manifest.webmanifest /og.png; do
+  curl -s -o /dev/null -w "$p => %{http_code}\n" --resolve ai.kwoker.com:443:$IP https://ai.kwoker.com$p
+done
 ```
 
-备用域名 `workers.dev` 本机直连被墙（DNS 污染），需走本地代理：
+备用域名 `workers.dev` 本机直连被墙（DNS 污染 + SNI 封锁），需走本地代理：
 
 ```bash
 curl -s -x http://127.0.0.1:7897 https://tanstarter-lite.xiangbiaoguo.workers.dev/

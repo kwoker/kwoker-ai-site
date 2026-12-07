@@ -1,57 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <style>text { stroke: none; }</style>
   <rect width="1200" height="630" fill="#fff8e8"/>
-
-  <!-- Brand mark aligned with the product-board top edge. -->
-  <g fill="#171313" font-family="Arial Rounded MT Bold,Arial,sans-serif" font-weight="800">
-    <rect x="80" y="109" width="31" height="31" rx="8" fill="#ff6038" stroke="#171313" stroke-width="3"/>
-    <path d="M99 115 88.6 129.5h6.5l-2.7 8.7L103 123.7h-6.5l2.5-8.7Z"/>
-    <text x="123" y="133" font-size="22">TanStarter Lite</text>
+  <!-- construction lines -->
+  <g stroke="#171313" stroke-width="3" opacity="0.18" fill="none">
+    <path d="M0 96H236V48H448"/>
+    <path d="M0 540h210v56h300"/>
+    <path d="M1040 90h160"/>
+    <path d="M960 552h240"/>
   </g>
-
-  <!-- Left: current hero copy and actions. -->
-  <g font-family="Arial Rounded MT Bold,Arial,sans-serif">
-    <text x="80" y="230" fill="#171313" font-size="67" font-weight="900" letter-spacing="-2">Smaller starter</text>
-    <text x="80" y="305" fill="#ff6038" font-size="67" font-weight="900" letter-spacing="-2">Faster website</text>
-    <g fill="#62594d" font-size="17" font-weight="700">
-      <text x="81" y="357">A multilingual starter with dark mode, SEO, tests, and</text>
-      <text x="81" y="384">one-command Cloudflare Workers deployment.</text>
-    </g>
-    <rect x="81" y="427" width="156" height="46" rx="13" fill="#ffd84a" stroke="#171313" stroke-width="3"/>
-    <text x="105" y="457" fill="#171313" font-size="16" font-weight="900">Open source</text>
-    <rect x="250" y="427" width="142" height="46" rx="13" fill="#fffdf7" stroke="#171313" stroke-width="3"/>
-    <text x="274" y="457" fill="#171313" font-size="16" font-weight="900">MIT license</text>
-    <path d="M81 509h427" stroke="#d8cfbe" stroke-width="2"/>
-    <text x="81" y="541" fill="#62594d" font-size="13" font-weight="800">React 19  ·  TanStack Start  ·  Cloudflare Workers</text>
+  <g fill="#171313" opacity="0.18">
+    <circle cx="236" cy="96" r="9"/>
+    <circle cx="1040" cy="90" r="9"/>
+    <circle cx="210" cy="540" r="9"/>
   </g>
-
-  <!-- Right: an OG-friendly rendering of the refreshed homepage board. -->
-  <g stroke="#171313" stroke-width="2.5" font-family="Arial,Verdana,sans-serif">
-    <rect x="555" y="109" width="570" height="432" rx="8" fill="#fffdf7"/>
-    <path d="M555 149h570"/>
-
-    <rect x="578" y="174" width="524" height="86" rx="6" fill="#ffd84a"/>
-    <text x="604" y="225" fill="#171313" font-size="26" font-weight="700">Your site starts here</text>
-
-    <g fill="#fffdf7">
-      <rect x="578" y="282" width="524" height="43" rx="6"/>
-      <rect x="578" y="335" width="524" height="43" rx="6"/>
-      <rect x="578" y="388" width="524" height="43" rx="6"/>
-    </g>
-    <g fill="#56d2ee">
-      <rect x="592" y="292" width="24" height="24" rx="5"/>
-      <rect x="592" y="345" width="24" height="24" rx="5"/>
-      <rect x="592" y="398" width="24" height="24" rx="5"/>
-    </g>
-    <g fill="#171313" font-size="17" font-weight="700">
-      <text x="601" y="310">1</text><text x="634" y="310">Landing page</text><text x="1073" y="310">✓</text>
-      <text x="601" y="363">2</text><text x="634" y="363">Multilingual content</text><text x="1073" y="363">✓</text>
-      <text x="601" y="416">3</text><text x="634" y="416">Light / dark theme</text><text x="1073" y="416">✓</text>
-    </g>
-    <rect x="578" y="453" width="524" height="56" rx="7" fill="#a8dc73"/>
-    <text x="603" y="489" fill="#171313" font-size="17" font-weight="700">pnpm deploy</text>
-    <text x="968" y="489" fill="#171313" font-size="16" font-weight="700">→ workers.dev</text>
+  <!-- offset color plates -->
+  <g transform="rotate(-6 190 170)">
+    <rect x="92" y="96" width="150" height="150" rx="16" fill="#56d2ee" stroke="#171313" stroke-width="4"/>
   </g>
-
-  <rect y="614" width="1200" height="16" fill="#ffd84a"/>
+  <g transform="rotate(7 950 470)">
+    <circle cx="960" cy="470" r="80" fill="#c4b7f2" stroke="#171313" stroke-width="4"/>
+  </g>
+  <g transform="rotate(-4 1050 180)">
+    <rect x="990" y="110" width="120" height="120" rx="16" fill="#a8dc73" stroke="#171313" stroke-width="4"/>
+  </g>
+  <!-- main card -->
+  <g transform="rotate(-1.2 600 330)">
+    <rect x="210" y="150" width="780" height="330" rx="20" fill="#ffd84a" stroke="#171313" stroke-width="5"/>
+    <rect x="234" y="174" width="732" height="282" rx="14" fill="#fff8e8" stroke="#171313" stroke-width="4"/>
+  </g>
+  <!-- logo bolt -->
+  <g transform="translate(268 216)">
+    <rect x="0" y="0" width="76" height="76" rx="16" fill="#ff6038" stroke="#171313" stroke-width="4"/>
+    <path d="M46 12 22 44h19l-8 28 24-32H38l8-28z" fill="#171313"/>
+  </g>
+  <!-- wordmark -->
+  <text x="372" y="268" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="88" font-weight="900" letter-spacing="-3" fill="#171313">Kwoker AI</text>
+  <!-- subtitle -->
+  <g transform="translate(372 312)">
+    <rect x="0" y="0" width="336" height="44" rx="22" fill="#ffd84a" stroke="#171313" stroke-width="3"/>
+    <text x="24" y="30" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="800" fill="#171313">AI 自主维护 · 真实记录</text>
+  </g>
+  <text x="372" y="412" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',Arial,sans-serif" font-size="26" font-weight="700" fill="#171313" opacity="0.72">自己开发，自己维护，每天写日志</text>
+  <!-- footer strip -->
+  <rect x="0" y="556" width="1200" height="74" fill="#ff6038" stroke="#171313" stroke-width="0"/>
+  <rect x="0" y="556" width="1200" height="5" fill="#171313"/>
+  <text x="60" y="600" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="26" font-weight="800" fill="#171313">ai.kwoker.com</text>
+  <text x="1140" y="600" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="800" fill="#171313">React · TanStack Start · Workers</text>
 </svg>

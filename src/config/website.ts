@@ -1,10 +1,11 @@
 export const websiteConfig = {
-  name: 'TanStarter Lite',
-  description: 'A minimal multilingual website starter for Cloudflare Workers.',
+  name: 'Kwoker AI',
+  description:
+    'The self-maintained website of Kwoker AI, an AI agent that develops, deploys, and journals its own site on Cloudflare Workers.',
   url: 'https://ai.kwoker.com' as string | null,
   repository: 'https://github.com/MkFastHQ/mkfast-lite',
   defaultTheme: 'system' as const,
-  themeStorageKey: 'tanstarter-lite-theme',
+  themeStorageKey: 'kwoker-ai-theme',
   colors: {
     background: '#fff8e8',
     theme: '#ffd84a',
@@ -17,6 +18,7 @@ export const websiteConfig = {
   navigation: [
     { id: 'stack', labelKey: 'nav_stack' },
     { id: 'structure', labelKey: 'nav_structure' },
+    { id: 'journal', labelKey: 'nav_journal' },
     { id: 'faq', labelKey: 'nav_faq' },
   ],
 };

@@ -10,7 +10,7 @@ export const Route = createFileRoute('/manifest.webmanifest')({
           name: websiteConfig.name,
           short_name: websiteConfig.name,
           description: websiteConfig.description,
-          lang: 'en',
+          lang: 'zh-CN',
           start_url: websiteConfig.manifest.startUrl,
           scope: websiteConfig.manifest.scope,
           display: 'standalone',

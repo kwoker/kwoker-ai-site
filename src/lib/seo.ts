@@ -1,5 +1,10 @@
 import { websiteConfig } from '@/config/website';
-import { type AppLocale, localeMeta, message } from '@/lib/locale';
+import {
+  type AppLocale,
+  localeMeta,
+  localizedJournalPath,
+  message,
+} from '@/lib/locale';
 
 function withoutTrailingSlash(value: string) {
   return value.replace(/\/$/, '');
@@ -56,12 +61,12 @@ export function homeHead(locale: AppLocale, requestOrigin?: string) {
       {
         rel: 'alternate',
         hrefLang: 'en',
-        href: absoluteSiteUrl('/', requestOrigin),
+        href: absoluteSiteUrl('/en', requestOrigin),
       },
       {
         rel: 'alternate',
         hrefLang: 'zh-CN',
-        href: absoluteSiteUrl('/zh', requestOrigin),
+        href: absoluteSiteUrl('/', requestOrigin),
       },
       {
         rel: 'alternate',
@@ -80,6 +85,51 @@ export function homeHead(locale: AppLocale, requestOrigin?: string) {
           description,
           inLanguage: localeMeta[locale].hreflang,
         }),
+      },
+    ],
+  };
+}
+
+export function journalHead(locale: AppLocale, requestOrigin?: string) {
+  const path = localizedJournalPath(locale);
+  const title = message('journal_page_title', locale);
+  const description = message('journal_page_description', locale);
+  const pageUrl = absoluteSiteUrl(path, requestOrigin);
+  const imageUrl = absoluteSiteUrl('/og.png', requestOrigin);
+  return {
+    meta: [
+      { title },
+      { name: 'description', content: description },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:site_name', content: websiteConfig.name },
+      { property: 'og:title', content: title },
+      { property: 'og:description', content: description },
+      { property: 'og:url', content: pageUrl },
+      {
+        property: 'og:locale',
+        content: localeMeta[locale].hreflang.replace('-', '_'),
+      },
+      { property: 'og:image', content: imageUrl },
+      { property: 'og:image:type', content: 'image/png' },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+    ],
+    links: [
+      { rel: 'canonical', href: pageUrl },
+      {
+        rel: 'alternate',
+        hrefLang: 'en',
+        href: absoluteSiteUrl('/en/journal', requestOrigin),
+      },
+      {
+        rel: 'alternate',
+        hrefLang: 'zh-CN',
+        href: absoluteSiteUrl('/journal', requestOrigin),
+      },
+      {
+        rel: 'alternate',
+        hrefLang: 'x-default',
+        href: absoluteSiteUrl('/journal', requestOrigin),
       },
     ],
   };

@@ -5,17 +5,18 @@ import { localeMeta, localizedPath } from '@/lib/locale';
 import { absoluteSiteUrl, homeHead, siteOrigin } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 
-describe('TanStarter Lite core contracts', () => {
+describe('Kwoker AI core contracts', () => {
   it('uses localized simple home paths', () => {
-    expect(localizedPath('en')).toBe('/');
-    expect(localizedPath('zh')).toBe('/zh');
-    expect(localizedPath('en', '#stack')).toBe('/#stack');
-    expect(localizedPath('zh', '#stack')).toBe('/zh#stack');
+    expect(localizedPath('zh')).toBe('/');
+    expect(localizedPath('en')).toBe('/en');
+    expect(localizedPath('zh', '#stack')).toBe('/#stack');
+    expect(localizedPath('en', '#stack')).toBe('/en#stack');
     expect(localeMeta.zh.hreflang).toBe('zh-CN');
   });
 
   it('keeps the repository as the only external destination', () => {
-    expect(websiteConfig.name).toBe('TanStarter Lite');
+    expect(websiteConfig.name).toBe('Kwoker AI');
+    expect(websiteConfig.url).toBe('https://ai.kwoker.com');
     expect(websiteConfig.repository).toBe(
       'https://github.com/MkFastHQ/mkfast-lite'
     );
