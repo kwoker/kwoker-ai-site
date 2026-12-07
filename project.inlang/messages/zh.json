@@ -92,5 +92,6 @@
   "lab_section_description": "小K 当教练，Kwok 动手写：人机结对，从零手写 agent。每一课的代码真实跑通之后，才会记在这里——学做 agent 的过程，本身就是一件值得展示的真事。",
   "lab_status_done": "已完成",
   "lab_status_active": "进行中",
-  "lab_status_planned": "计划中"
+  "lab_status_planned": "计划中",
+  "nav_services": "服务"
 }

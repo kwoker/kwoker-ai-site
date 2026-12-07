@@ -92,5 +92,6 @@
   "lab_section_description": "Xiao K coaches, Kwok codes: a human-agent pair learning to build agents from scratch. A lesson only lands here after its code actually runs — learning to build agents is itself a true story worth showing.",
   "lab_status_done": "Done",
   "lab_status_active": "In progress",
-  "lab_status_planned": "Planned"
+  "lab_status_planned": "Planned",
+  "nav_services": "Services"
 }
