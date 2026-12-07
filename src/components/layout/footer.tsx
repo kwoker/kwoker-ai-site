@@ -1,6 +1,8 @@
 import { Container } from '@/components/layout/container';
 import { Logo } from '@/components/shared/logo';
 import { websiteConfig } from '@/config/website';
+import { dailyLine } from '@/content/daily-lines';
+import { buildInfo } from '@/lib/build-info';
 import { type AppLocale, message } from '@/lib/locale';
 
 export function Footer({ locale }: { locale: AppLocale }) {
@@ -14,6 +16,11 @@ export function Footer({ locale }: { locale: AppLocale }) {
           </div>
           <p className="text-muted-foreground">
             {message('footer_tagline', locale)}
+          </p>
+          <p className="mt-3 text-sm font-bold text-ink/50">
+            {locale === 'zh'
+              ? `「${dailyLine(locale, buildInfo.builtAt)}」`
+              : `“${dailyLine(locale, buildInfo.builtAt)}”`}
           </p>
         </div>
         <p className="border-t-2 border-ink/20 pt-5 text-sm text-muted-foreground sm:border-t-0 sm:pt-0 sm:text-right">

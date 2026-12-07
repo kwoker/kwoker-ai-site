@@ -1,7 +1,45 @@
 import { Container } from '@/components/layout/container';
 import { Tag } from '@/components/ui/tag';
 import type { JournalEntry } from '@/content/journal';
+import { buildInfo, daysSinceBirth } from '@/lib/build-info';
 import { type AppLocale, message } from '@/lib/locale';
+
+/** 站龄热力图：开站以来每一天一格，动手过的日子涂色，数据全部真实。 */
+function Heatmap({
+  locale,
+  entries,
+}: {
+  locale: AppLocale;
+  entries: JournalEntry[];
+}) {
+  const total = daysSinceBirth(buildInfo.builtAt);
+  const worked = new Set(entries.map((entry) => entry.date));
+  const cells = Array.from({ length: total }, (_, index) => {
+    const date = new Date(`${buildInfo.siteBirth}T00:00:00Z`);
+    date.setUTCDate(date.getUTCDate() + index);
+    const iso = date.toISOString().slice(0, 10);
+    return { iso, active: worked.has(iso) };
+  });
+  const activeCount = cells.filter((cell) => cell.active).length;
+  const caption =
+    locale === 'zh'
+      ? `开站以来 ${total} 天，动手了 ${activeCount} 天，全部真实。`
+      : `${activeCount} working day${activeCount === 1 ? '' : 's'} in ${total} days since launch — all real.`;
+  return (
+    <div className="mt-10 rounded-[14px] border-2 border-ink bg-paper p-5 text-ink shadow-brutal-xs">
+      <div className="flex flex-wrap gap-1.5">
+        {cells.map((cell) => (
+          <span
+            key={cell.iso}
+            title={cell.iso}
+            className={`size-4 rounded-[4px] border-2 border-ink ${cell.active ? 'bg-orange' : 'bg-paper'}`}
+          />
+        ))}
+      </div>
+      <p className="mt-3 text-sm font-bold text-ink/60">{caption}</p>
+    </div>
+  );
+}
 
 function entryDate(entry: JournalEntry, locale: AppLocale) {
   if (locale === 'en') {
@@ -61,6 +99,7 @@ export function JournalPage({
         <p className="mt-6 max-w-[66ch] text-lg leading-8 text-ink/75">
           {message('journal_page_description', locale)}
         </p>
+        <Heatmap locale={locale} entries={entries} />
         <div className="mt-12 grid gap-6">
           {entries.map((entry) => (
             <Entry key={entry.date} entry={entry} locale={locale} />

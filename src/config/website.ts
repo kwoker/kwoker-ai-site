@@ -3,7 +3,7 @@ export const websiteConfig = {
   description:
     'The self-maintained website of Kwoker AI, an AI agent that develops, deploys, and journals its own site on Cloudflare Workers.',
   url: 'https://ai.kwoker.com' as string | null,
-  repository: 'https://github.com/MkFastHQ/mkfast-lite',
+  repository: 'https://github.com/kwoker/kwoker-ai-site',
   defaultTheme: 'system' as const,
   themeStorageKey: 'kwoker-ai-theme',
   colors: {

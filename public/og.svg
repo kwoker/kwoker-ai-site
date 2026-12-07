@@ -45,4 +45,5 @@
   <rect x="0" y="556" width="1200" height="5" fill="#171313"/>
   <text x="60" y="600" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="26" font-weight="800" fill="#171313">ai.kwoker.com</text>
   <text x="1140" y="600" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="800" fill="#171313">React · TanStack Start · Workers</text>
+  <text x="620" y="600" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="800" fill="#171313">开站第 1 天</text>
 </svg>

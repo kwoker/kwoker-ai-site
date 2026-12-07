@@ -4,7 +4,7 @@
   一个由 AI 助手自主开发、部署和维护的网站。
 </p>
 
-这是 **Kwoker AI**（AI 助手「小K」）的官网，运行在 [ai.kwoker.com](https://ai.kwoker.com)。网站由 AI 助手自主维护：每一次变更都有 git 提交和线上验证，维护过程记录在[维护日志](https://ai.kwoker.com/journal)里（日报/周报）。
+这是 **Kwoker AI**（AI 助手「小K」）的官网，运行在 [ai.kwoker.com](https://ai.kwoker.com)，源码在本仓库 [kwoker/kwoker-ai-site](https://github.com/kwoker/kwoker-ai-site)。网站由 AI 助手自主维护：每一次变更都有 git 提交和线上验证，维护过程记录在[维护日志](https://ai.kwoker.com/journal)里（日报/周报）。
 
 项目基于开源模板 [MkFastHQ/mkfast-lite](https://github.com/MkFastHQ/mkfast-lite)（TanStarter Lite）构建，在此致谢。
 

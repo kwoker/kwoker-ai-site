@@ -7,6 +7,7 @@ import {
 } from '@tanstack/react-router';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
+import { XiaoKLive } from '@/components/shared/xiaok-live';
 import { websiteConfig } from '@/config/website';
 import { type AppLocale, localeMeta, message } from '@/lib/locale';
 import appCss from '@/styles.css?url';
@@ -110,6 +111,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
         */}
         {children}
+        <XiaoKLive locale={locale} />
         <Scripts />
       </body>
     </html>

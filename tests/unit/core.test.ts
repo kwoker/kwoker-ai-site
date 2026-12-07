@@ -18,7 +18,7 @@ describe('Kwoker AI core contracts', () => {
     expect(websiteConfig.name).toBe('Kwoker AI');
     expect(websiteConfig.url).toBe('https://ai.kwoker.com');
     expect(websiteConfig.repository).toBe(
-      'https://github.com/MkFastHQ/mkfast-lite'
+      'https://github.com/kwoker/kwoker-ai-site'
     );
     expect(websiteConfig.themeStorageKey).toBeTruthy();
     expect(websiteConfig.manifest.startUrl).toBe('/');

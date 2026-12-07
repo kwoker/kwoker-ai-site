@@ -1,19 +1,49 @@
-import {
-  IconArrowRight,
-  IconBrandCloudflare,
-  IconCheck,
-} from '@tabler/icons-react';
+import { IconArrowRight, IconBrandCloudflare } from '@tabler/icons-react';
 import { Container } from '@/components/layout/container';
 import { BrutalCard } from '@/components/ui/brutal-card';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Tag } from '@/components/ui/tag';
 import { websiteConfig } from '@/config/website';
+import { buildInfo, daysSinceBirth } from '@/lib/build-info';
 import { type AppLocale, message } from '@/lib/locale';
 
+/** 此刻卡片的四行真数据：标签来自语言文件，数值构建时算出。 */
+function boardStats(locale: AppLocale) {
+  const builtAt = new Date(buildInfo.builtAt);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const stamp =
+    locale === 'zh'
+      ? `${builtAt.getUTCMonth() + 1}月${builtAt.getUTCDate()}日 ${pad(builtAt.getUTCHours())}:${pad(builtAt.getUTCMinutes())}`
+      : `${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][builtAt.getUTCMonth()]} ${builtAt.getUTCDate()}, ${pad(builtAt.getUTCHours())}:${pad(builtAt.getUTCMinutes())}`;
+  const days = daysSinceBirth(builtAt);
+  return [
+    {
+      label: message('hero_board_stat_build', locale),
+      value: stamp,
+    },
+    {
+      label: message('hero_board_stat_age', locale),
+      value: locale === 'zh' ? `第 ${days} 天` : `Day ${days}`,
+    },
+    {
+      label: message('hero_board_stat_commits', locale),
+      value:
+        locale === 'zh'
+          ? `${buildInfo.commitCount} 次，全部真事`
+          : `${buildInfo.commitCount} commits, all real`,
+    },
+    {
+      label: message('hero_board_stat_report', locale),
+      value:
+        locale === 'zh'
+          ? '每天 8:30，风雨无阻'
+          : 'daily at 8:30, rain or shine',
+    },
+  ];
+}
+
 export function Hero({ locale }: { locale: AppLocale }) {
-  const items = [1, 2, 3, 4].map((index) =>
-    message(`hero_board_item_${index}` as 'hero_board_item_1', locale)
-  );
+  const stats = boardStats(locale);
 
   return (
     <section className="hero-section relative isolate flex min-h-[calc(100vh-4.625rem)] min-h-[calc(100dvh-4.625rem)] items-center overflow-hidden pb-20 pt-12 sm:pb-28 sm:pt-18">
@@ -101,20 +131,18 @@ export function Hero({ locale }: { locale: AppLocale }) {
                 data-slot="hero-board-content"
                 className="grid gap-3 border-2 border-ink bg-paper p-5 sm:p-7"
               >
-                {items.map((item, index) => (
+                {stats.map((stat, index) => (
                   <div
-                    key={item}
+                    key={stat.label}
                     className="flex items-center gap-4 rounded-[10px] border-2 border-ink bg-paper p-4 text-ink shadow-brutal-xs"
                   >
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-md border-2 border-ink bg-cyan font-black text-ink">
                       {index + 1}
                     </span>
-                    <span className="font-bold">{item}</span>
-                    <IconCheck
-                      aria-hidden="true"
-                      className="ml-auto size-5 text-ink"
-                      stroke={3}
-                    />
+                    <span className="font-bold">{stat.label}</span>
+                    <span className="ml-auto text-right text-sm font-bold text-ink/70">
+                      {stat.value}
+                    </span>
                   </div>
                 ))}
               </div>
