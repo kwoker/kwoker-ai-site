@@ -13,7 +13,7 @@
 
 ## 修改流程（每次变更必须走完）
 
-1. 改源码：站点身份看 `src/config/website.ts`，文案改 `project.inlang/messages/{en,zh}.json`（两语言同步），日志看 `src/content/journal.ts`，样式看 `src/styles.css`，路由看 `src/routes/`
+1. 改源码：站点身份看 `src/config/website.ts`，文案改 `project.inlang/messages/{en,zh}.json`（两语言同步），日志看 `src/content/journal.ts`，服务矩阵看 `src/content/services.ts`，样式看 `src/styles.css`，路由看 `src/routes/`
 2. 改了文案 → `pnpm locale:compile`；改了 wrangler → `pnpm cf-typegen`
 3. `pnpm check`（Biome + 文案对齐 + 单测 + tsc）必须全绿
 4. `pnpm build` 成功后 `pnpm run deploy`

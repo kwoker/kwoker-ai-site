@@ -25,6 +25,8 @@ test.describe('simple landing page', () => {
       new URL('/og.png', page.url()).toString()
     );
     await expect(page.locator('#foundation')).toHaveCount(0);
+    await expect(page.locator('#services')).toBeVisible();
+    await expect(page.locator('#services article')).toHaveCount(8);
     await expect(page.locator('#stack')).toBeVisible();
     await expect(page.locator('#structure')).toBeVisible();
     await expect(page.locator('#structure article')).toHaveCount(4);
@@ -38,6 +40,7 @@ test.describe('simple landing page', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('header nav')).toBeVisible();
     await expect(page.locator('main h1')).toBeVisible();
+    await expect(page.locator('#services')).toBeVisible();
     await expect(page.locator('#stack')).toBeVisible();
     await expect(page.locator('#structure')).toBeVisible();
     await expect(page.locator('#journal')).toBeVisible();

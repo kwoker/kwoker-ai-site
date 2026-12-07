@@ -15,6 +15,8 @@ surface unless the owner explicitly changes the product scope.
   enforced by `pnpm locale:check`)
 - Maintenance journal entries: `src/content/journal.ts` (both languages must
   be filled; never invent facts)
+- Service matrix entries: `src/content/services.ts` (platforms, descriptions,
+  and URLs verified against each repository; update when projects change)
 - Theme tokens: `src/styles.css`
 - Route surface: `src/routes/` — `/` (zh, default), `/en`, `/journal`,
   `/en/journal`, SEO endpoints

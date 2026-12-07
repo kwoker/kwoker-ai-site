@@ -4,12 +4,14 @@ import { Closing } from './closing';
 import { Faq } from './faq';
 import { Hero } from './hero';
 import { Journal } from './journal';
+import { Services } from './services';
 import { Stack } from './stack';
 
 export function HomePage({ locale }: { locale: AppLocale }) {
   return (
     <main id="main-content">
       <Hero locale={locale} />
+      <Services locale={locale} />
       <Stack locale={locale} />
       <Architecture locale={locale} />
       <Journal locale={locale} />

@@ -16,6 +16,7 @@ export const websiteConfig = {
     scope: '/',
   },
   navigation: [
+    { id: 'services', labelKey: 'nav_services' },
     { id: 'stack', labelKey: 'nav_stack' },
     { id: 'structure', labelKey: 'nav_structure' },
     { id: 'journal', labelKey: 'nav_journal' },
