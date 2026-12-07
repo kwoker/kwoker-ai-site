@@ -1,3 +1,4 @@
+import { IconCheck } from '@tabler/icons-react';
 import { Container } from '@/components/layout/container';
 import { Section } from '@/components/ui/section';
 import { Tag } from '@/components/ui/tag';
@@ -37,6 +38,7 @@ function LessonCard({
 }) {
   const title = locale === 'zh' ? lesson.titleZh : lesson.titleEn;
   const desc = locale === 'zh' ? lesson.descZh : lesson.descEn;
+  const facts = locale === 'zh' ? lesson.factsZh : lesson.factsEn;
   return (
     <article
       className={`flex flex-col rounded-[12px] border-2 border-ink p-5 text-ink shadow-brutal-xs ${cardColors[index % cardColors.length]}`}
@@ -51,6 +53,23 @@ function LessonCard({
       </div>
       <h3 className="mt-3 text-2xl font-black">{title}</h3>
       <p className="mt-2 max-w-[52ch] leading-6 text-ink/75">{desc}</p>
+      {facts.length > 0 && (
+        <ul className="mt-4 space-y-1.5">
+          {facts.map((fact) => (
+            <li
+              key={fact}
+              className="flex items-start gap-1.5 text-sm leading-5 text-ink/80"
+            >
+              <IconCheck
+                aria-hidden="true"
+                className="mt-0.5 size-4 shrink-0"
+                stroke={3}
+              />
+              <span>{fact}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </article>
   );
 }
@@ -78,6 +97,9 @@ export function Lab({ locale }: { locale: AppLocale }) {
             />
           ))}
         </div>
+        <p className="mt-8 max-w-[60ch] text-sm leading-6 text-ink/60">
+          {message('lab_section_note' as 'lab_section_note', locale)}
+        </p>
       </Container>
     </Section>
   );

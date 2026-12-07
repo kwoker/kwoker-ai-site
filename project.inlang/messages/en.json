@@ -93,5 +93,6 @@
   "lab_status_done": "Done",
   "lab_status_active": "In progress",
   "lab_status_planned": "Planned",
-  "nav_services": "Services"
+  "nav_services": "Services",
+  "lab_section_note": "The syllabus is real: a lesson only reads 'done' once its code actually runs. From lesson two the coach writes nothing — every line comes from the human student."
 }

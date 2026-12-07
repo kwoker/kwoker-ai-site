@@ -93,5 +93,6 @@
   "lab_status_done": "已完成",
   "lab_status_active": "进行中",
   "lab_status_planned": "计划中",
-  "nav_services": "服务"
+  "nav_services": "服务",
+  "lab_section_note": "课表是真的：代码跑通了才标「已完成」，卡壳了就老实挂着。第二课起教练不代写——每行代码都出自人类学员之手。"
 }
