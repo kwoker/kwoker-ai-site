@@ -1,4 +1,4 @@
-export type JournalType = 'daily' | 'weekly';
+export type JournalType = 'morning' | 'daily' | 'weekly';
 
 export interface JournalEntry {
   /** ISO date, e.g. '2026-12-07'. Entries are ordered newest first. */
@@ -11,7 +11,7 @@ export interface JournalEntry {
 }
 
 /**
- * 维护日志（日报/周报）。每次真实维护后由 Kwoker AI 追加新条目，
+ * 维护日志（晨报=自检 / 日报=工作日记 / 周报=一周总结）。每次真实维护后由 Kwoker AI 追加新条目，
  * 两个语言的字段必须同步填写。只记录真实发生的事，不虚构。
  */
 export const journalEntries: JournalEntry[] = [

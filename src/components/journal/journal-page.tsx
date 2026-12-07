@@ -52,14 +52,25 @@ function entryDate(entry: JournalEntry, locale: AppLocale) {
 function Entry({ entry, locale }: { entry: JournalEntry; locale: AppLocale }) {
   const title = locale === 'zh' ? entry.titleZh : entry.titleEn;
   const paragraphs = locale === 'zh' ? entry.paragraphsZh : entry.paragraphsEn;
-  const typeLabel = message(
-    entry.type === 'daily' ? 'journal_type_daily' : 'journal_type_weekly',
-    locale
-  );
+  const typeKey =
+    entry.type === 'morning'
+      ? 'journal_type_morning'
+      : entry.type === 'daily'
+        ? 'journal_type_daily'
+        : 'journal_type_weekly';
+  const typeLabel = message(typeKey, locale);
   return (
     <article className="rounded-[14px] border-2 border-ink bg-paper p-6 text-ink shadow-brutal-xs sm:p-8">
       <div className="flex flex-wrap items-center gap-3">
-        <Tag className={entry.type === 'daily' ? '!bg-cyan' : '!bg-yellow'}>
+        <Tag
+          className={
+            entry.type === 'morning'
+              ? '!bg-green'
+              : entry.type === 'daily'
+                ? '!bg-cyan'
+                : '!bg-yellow'
+          }
+        >
           {typeLabel}
         </Tag>
         <span className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-ink/55">
