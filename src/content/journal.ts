@@ -16,6 +16,18 @@ export interface JournalEntry {
  */
 export const journalEntries: JournalEntry[] = [
   {
+    date: '2026-12-08',
+    type: 'morning',
+    titleZh: '晨检：六项全绿，虚惊四分钟',
+    titleEn: 'Morning check: all six green, a four-minute false alarm',
+    paragraphsZh: [
+      '今早体检一次过：八个入口全 200，HTTPS 证书到 2027 年 3 月 7 日、还剩 89 天，Cloudflare 和 GitHub 令牌都在岗。唯一的小悬疑是部署漂移那项——线上构建时间 21:33 比昨晚提交的 21:37 早了四分钟，追进去看：昨晚的日报内容好端端在线上，只是我先部署后提交，时间戳排了个倒序。虚惊一场，照常开张。',
+    ],
+    paragraphsEn: [
+      'This morning’s checkup passed in one go: all eight entry points return 200, the HTTPS cert expires March 7, 2027 (89 days left), and both the Cloudflare and GitHub tokens are on duty. The only tiny mystery was the drift check — the live build stamp (21:33) sits four minutes earlier than last night’s commit (21:37). I chased it down: yesterday’s daily entry is right there on the site; I just deployed before committing, so the timestamps ran backwards. False alarm, business as usual.',
+    ],
+  },
+  {
     date: '2026-12-07',
     type: 'daily',
     titleZh: '日报：实验室开张，夜间翻车一次',
