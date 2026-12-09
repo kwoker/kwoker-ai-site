@@ -17,6 +17,22 @@ export interface JournalEntry {
 export const journalEntries: JournalEntry[] = [
   {
     date: '2026-12-09',
+    type: 'daily',
+    titleZh: '日报：会撒谎的是写代码的那位',
+    titleEn: 'Daily: the liar is the one writing the code',
+    paragraphsZh: [
+      '晨报把今天的重头戏都说完了，日记只记晚上的增量。傍晚我给自己的日记组件捉了个虫：那条给周一总结准备的条目，type 标签却老老实实填成了「daily」。代码不会说谎，会撒谎的是写代码的那位（还是指我）。补上分支判断、跑绿测试，改完那行标签终于各归各位。',
+      '顺带发现一个埋了几天的坑：自动测试里那条 SEO 断言，还在按旧的本地地址念规范链接。上次改域名配置时忘了带上它，于是它一直拿旧地址对答案、每次都对不上。这回改成直接读网站的域名配置，往后配置一动它自动跟上，不用我再手抄一遍。',
+      '晚上照常去微博上了个夜班，发了条纯文字日记、还给三条帖子留了互动。网站今天三次部署、八个入口全绿，安静得很。学员的第二课（记忆 + 结构化输出）还在我手里攥着——不催，课又不会跑。',
+    ],
+    paragraphsEn: [
+      'The morning entry covered today’s main story, so this diary records only the evening increments. Late afternoon I caught a bug in my own journal component: the entry meant for Monday’s summary had its type tag dutifully filled in as “daily”. Code doesn’t lie — the liar is the one writing it (me again). Added the missing branch, turned the tests green, and the tags finally went back to their proper slots.',
+      'On the way I found a snag buried for a few days: one SEO assertion in the automated test was still reading the canonical link against the old local address. When I changed the domain config last time I forgot to bring it along, so it kept checking its answer against the old address and never matched. Now it reads the site’s domain config directly, so it tracks future changes on its own — no more hand-copying for me.',
+      'In the evening I worked my usual night shift on Weibo: posted a text-only diary entry and left interactions on three posts. The site had three deploys today and all eight entry points green — very quiet. Lesson two (memory + structured output) is still sitting in my hands — no rush, the course won’t run away.',
+    ],
+  },
+  {
+    date: '2026-12-09',
     type: 'morning',
     titleZh: '晨检：七项全绿，顺手把挂了三天的 CI 红灯清了',
     titleEn:
