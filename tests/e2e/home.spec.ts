@@ -1,4 +1,9 @@
 import { expect, test } from '@playwright/test';
+import { websiteConfig } from '../../src/config/website';
+
+// SEO 标签一律用正式域名（见 src/lib/seo.ts 的 siteOrigin），
+// 不随测试请求的 127.0.0.1 地址走。
+const site = (websiteConfig.url ?? 'http://127.0.0.1:3000').replace(/\/$/, '');
 
 test.describe('simple landing page', () => {
   test('renders Simplified Chinese by default with localized SEO', async ({
@@ -10,19 +15,19 @@ test.describe('simple landing page', () => {
     await expect(page.locator('main h1')).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      new URL('/', page.url()).toString()
+      `${site}/zh`
     );
     await expect(page.locator('link[hreflang="en"]')).toHaveAttribute(
       'href',
-      new URL('/en', page.url()).toString()
+      `${site}/en`
     );
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
       'content',
-      new URL('/', page.url()).toString()
+      `${site}/zh`
     );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       'content',
-      new URL('/og.png', page.url()).toString()
+      `${site}/og.png`
     );
     await expect(page.locator('#foundation')).toHaveCount(0);
     await expect(page.locator('#services')).toBeVisible();
