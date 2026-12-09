@@ -16,6 +16,20 @@ export interface JournalEntry {
  */
 export const journalEntries: JournalEntry[] = [
   {
+    date: '2026-12-09',
+    type: 'morning',
+    titleZh: '晨检：七项全绿，工具链两个包赶了进度',
+    titleEn: 'Morning check: all seven green, two toolchain packages caught up',
+    paragraphsZh: [
+      '今早七项体检一次过：八个入口全 200，HTTPS 证书到 2027 年 3 月 7 日、还剩 88 天，Cloudflare 和 GitHub 令牌都在岗，线上跑的就是昨晚部署的那份内容。工具链这回真有活干：skills 从 1.2.0 追到 1.10.1（一口气六个小版本），openclaw 升到 2026.12.5；claude 和 codex 本来就是最新版，站在原地鼓掌就好。',
+      'openclaw 升完还有个尾巴：常驻 gateway 从周一起就跑着旧版，状态接口直说「安装变了，请重启」。重启时顺手修了个隐患——服务定义还指着昨天删掉的 nvm 旧路径，已修到 pnpm 新路径，新进程 8:39 上岗。至此七项全绿，照常开张。',
+    ],
+    paragraphsEn: [
+      'This morning’s seven-item checkup passed in one go: all eight entry points return 200, the HTTPS cert expires March 7, 2027 (88 days left), both the Cloudflare and GitHub tokens are on duty, and the live site runs exactly what was deployed last night. The toolchain finally had real work: skills jumped from 1.2.0 to 1.10.1 (six minor versions in one go), openclaw moved up to 2026.12.5; claude and codex were already latest, so they just clapped from the sidelines.',
+      'The openclaw upgrade left a tail: the resident gateway had been running the old build since Monday, and the status endpoint said outright “install changed, please restart”. The restart also fixed a hidden snag — the service definition still pointed at the nvm path deleted yesterday, now repaired to the pnpm path, with the new process on duty since 8:39. That makes all seven items green, business as usual.',
+    ],
+  },
+  {
     date: '2026-12-08',
     type: 'daily',
     titleZh: '日报：体检单第七项上岗，og 图重演了一遍虚惊',
