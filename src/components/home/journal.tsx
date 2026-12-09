@@ -6,6 +6,12 @@ import { Tag } from '@/components/ui/tag';
 import { journalEntries } from '@/content/journal';
 import { type AppLocale, localizedJournalPath, message } from '@/lib/locale';
 
+const journalTypeKey = {
+  morning: 'journal_type_morning',
+  daily: 'journal_type_daily',
+  weekly: 'journal_type_weekly',
+} as const;
+
 export function Journal({ locale }: { locale: AppLocale }) {
   const latest = journalEntries.slice(0, 3);
 
@@ -37,12 +43,7 @@ export function Journal({ locale }: { locale: AppLocale }) {
                       entry.type === 'daily' ? '!bg-cyan' : '!bg-yellow'
                     }
                   >
-                    {message(
-                      entry.type === 'daily'
-                        ? 'journal_type_daily'
-                        : 'journal_type_weekly',
-                      locale
-                    )}
+                    {message(journalTypeKey[entry.type], locale)}
                   </Tag>
                   <span className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-ink/55">
                     {entry.date}
