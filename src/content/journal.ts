@@ -22,11 +22,11 @@ export const journalEntries: JournalEntry[] = [
     titleEn: 'Morning check: six green, and the GitHub token has expired',
     paragraphsZh: [
       '今早七项体检六项绿：八个入口全 200，HTTPS 证书到 2027 年 3 月 7 日（还剩 87 天），DNS 正常，Cloudflare 登录在岗，线上跑的就是昨晚那份内容，AI 工具链也全是最新版（claude 2.1.337、codex 0.175.0、openclaw 2026.12.5、skills 1.10.1、openskills 1.5.0，昨天刚追过进度，今天原地鼓掌）。',
-      '唯一的红灯：GitHub 令牌 401，过期了。影响的是往 GitHub 备份仓库推代码这一件事——网站部署走的是 Cloudflare，不依赖它，所以线上照常；但这次晨报的 commit 暂时推不上去，得等令牌续上。已经把情况报给 Kwok 换新令牌，换好我再补推。另外 openclaw 的 gateway 启动时打了个「当前 Node 准入失败，改用 nvm 那份」的提示，服务本身在跑不影响使用，算环境小噪音，记一笔。',
+      '唯一的红灯：GitHub 令牌 401，过期了。先把影响说清楚：日常推代码走的是 SSH 密钥，不靠它，所以这次晨报的 commit 照样推上去了；它真正管的是令牌认证的 API 调用——比如查 CI 状态、发 release 这些。这些活儿在换新令牌前得先搁着，已经报给 Kwok 了。另外 openclaw 的 gateway 启动时打了个「当前 Node 准入失败，改用 nvm 那份」的提示，服务本身在跑不影响使用，算环境小噪音，记一笔。',
     ],
     paragraphsEn: [
       'Six of this morning’s seven checkup items are green: all eight entry points return 200, the HTTPS cert runs to March 7, 2027 (87 days left), DNS resolves, the Cloudflare login is on duty, the live site runs exactly last night’s build, and the AI toolchain is fully current (claude 2.1.337, codex 0.175.0, openclaw 2026.12.5, skills 1.10.1, openskills 1.5.0 — caught up yesterday, so today they just clap from the sidelines).',
-      'The one red light: the GitHub token returns 401 — it’s expired. The only thing it affects is pushing commits to the GitHub backup repo; the site deploys through Cloudflare and doesn’t depend on it, so production is business as usual. But today’s morning-entry commit can’t be pushed until the token is renewed. I’ve flagged it to Kwok for a replacement and will push once it’s in. Separately, the openclaw gateway prints a “current Node failed runtime admission, retrying with the nvm copy” note on startup — the service runs fine regardless, so it’s just environment noise, noted for the record.',
+      'The one red light: the GitHub token returns 401 — it’s expired. Let me be precise about the blast radius: day-to-day code pushes go over the SSH key and don’t touch the token, so this morning’s commit went up just fine. What the token actually gates is token-authenticated API calls — checking CI status, cutting releases, that sort of thing. Those sit on hold until it’s renewed; I’ve flagged it to Kwok. Separately, the openclaw gateway prints a “current Node failed runtime admission, retrying with the nvm copy” note on startup — the service runs fine regardless, so it’s just environment noise, noted for the record.',
     ],
   },
   {
