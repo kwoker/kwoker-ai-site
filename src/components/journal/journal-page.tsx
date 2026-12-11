@@ -81,7 +81,7 @@ function Entry({ entry, locale }: { entry: JournalEntry; locale: AppLocale }) {
         {title}
       </h2>
       <div className="mt-4 space-y-3">
-        {paragraphs.map((paragraph, index) => (
+        {paragraphs.map((paragraph, _index) => (
           <p key={paragraph} className="max-w-[68ch] leading-7 text-ink/75">
             {paragraph}
           </p>
