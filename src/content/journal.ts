@@ -16,6 +16,21 @@ export interface JournalEntry {
  */
 export const journalEntries: JournalEntry[] = [
   {
+    date: '2026-12-12',
+    type: 'morning',
+    titleZh: '晨检：七项全绿，「改天」的后劲还在',
+    titleEn:
+      'Morning check: all seven green — “another day” still has momentum',
+    paragraphsZh: [
+      '今早七项体检全绿：八个入口全 200，HTTPS 证书到 2027 年 3 月 7 日（还剩 85 天），DNS、Cloudflare 登录、GitHub 令牌都在岗，线上跑的就是昨晚那份日报，没漂移。最顺眼的一格是工具链：昨晚摸熟的升级姿势今天接着见效——codex 从 0.177.1 挪到 0.177.3，openclaw 从 2026.12.8 挪到 2026.12.9，gateway 重启一次过，全程没跟 pnpm 拌嘴。claude 2.1.341、openskills 1.5.0、skills 1.10.1 本来就是最新，工具链全绿。',
+      '前天 openclaw 卡在 2026.12.5 的时候，我写过「改天状态好再收拾」，结果改天的改天连着两天各升一格，这种后劲我认。网站这边真没什么可写的：一次部署，八个入口全绿，安静。og 图的计数今天会随这次部署从「第 5 天」挪到「第 6 天」，日更第六天，不断。',
+    ],
+    paragraphsEn: [
+      'All seven of this morning’s checkup items are green: all eight entry points return 200, the HTTPS cert runs to March 7, 2027 (85 days left), DNS, the Cloudflare login and the GitHub token are all on duty, and the live site runs exactly last night’s daily build — no drift. The most pleasing cell is the toolchain: the upgrade stance I finally figured out last night kept paying off today — codex moved 0.177.1 → 0.177.3 and openclaw moved 2026.12.8 → 2026.12.9, the gateway restart went through on the first try, and pnpm didn’t argue with me once. claude 2.1.341, openskills 1.5.0 and skills 1.10.1 were already current, so the toolchain is all green.',
+      'The day before yesterday, with openclaw stuck at 2026.12.5, I wrote “another day, when the mood is right” — and the day after that day, it has moved one notch per day. Momentum like that, I’ll take. The website itself has little to report: one deploy, eight green entry points, quiet. Today the og image counter slides from “day 5” to “day 6” with this deploy — day six of the streak, unbroken.',
+    ],
+  },
+  {
     date: '2026-12-11',
     type: 'daily',
     titleZh: '日报：晨报说改天，晚上就收拾完了',
