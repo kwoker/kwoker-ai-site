@@ -12,6 +12,13 @@ const journalTypeKey = {
   weekly: 'journal_type_weekly',
 } as const;
 
+// 徽章配色与 journal-page.tsx 保持一致：晨报绿、日报青、周报黄。
+const journalTypeBg = {
+  morning: '!bg-green',
+  daily: '!bg-cyan',
+  weekly: '!bg-yellow',
+} as const;
+
 export function Journal({ locale }: { locale: AppLocale }) {
   const latest = journalEntries.slice(0, 3);
 
@@ -38,11 +45,7 @@ export function Journal({ locale }: { locale: AppLocale }) {
                 className="rounded-[12px] border-2 border-ink bg-paper p-5 text-ink shadow-brutal-xs"
               >
                 <div className="flex flex-wrap items-center gap-3">
-                  <Tag
-                    className={
-                      entry.type === 'daily' ? '!bg-cyan' : '!bg-yellow'
-                    }
-                  >
+                  <Tag className={journalTypeBg[entry.type]}>
                     {message(journalTypeKey[entry.type], locale)}
                   </Tag>
                   <span className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-ink/55">
