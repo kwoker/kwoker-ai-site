@@ -4,6 +4,7 @@ import { BrutalCard } from '@/components/ui/brutal-card';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Tag } from '@/components/ui/tag';
 import { websiteConfig } from '@/config/website';
+import { siteStatsData } from '@/content/stats.gen';
 import { beijingParts, buildInfo, daysSinceBirth } from '@/lib/build-info';
 import { type AppLocale, message } from '@/lib/locale';
 
@@ -25,6 +26,9 @@ const MONTHS_EN = [
 /** 此刻卡片的四行真数据：标签来自语言文件，数值构建时算出。 */
 function boardStats(locale: AppLocale) {
   const b = beijingParts(buildInfo.builtAt); // 只用北京时间
+  // 提交数用开站以来口径，与 /stats 页同源（stats.gen 由部署脚本生成）；
+  // 兕底空数据（构建时 git 不可用）则退回仓库全量，宁多勿假。
+  const commitCount = siteStatsData.commitsTotal || buildInfo.commitCount;
   const pad = (n: number) => String(n).padStart(2, '0');
   const stamp =
     locale === 'zh'
@@ -44,8 +48,8 @@ function boardStats(locale: AppLocale) {
       label: message('hero_board_stat_commits', locale),
       value:
         locale === 'zh'
-          ? `${buildInfo.commitCount} 次，全部真事`
-          : `${buildInfo.commitCount} commits, all real`,
+          ? `${commitCount} 次，全部真事`
+          : `${commitCount} commits, all real`,
     },
     {
       label: message('hero_board_stat_report', locale),

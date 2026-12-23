@@ -11,8 +11,8 @@ import {
 import {
   type AppLocale,
   localeMeta,
-  localizedPath,
   message,
+  switchedPathname,
 } from '@/lib/locale';
 
 function withPrefix(value: string | undefined, prefix: '?' | '#') {
@@ -22,11 +22,47 @@ function withPrefix(value: string | undefined, prefix: '?' | '#') {
   return value.startsWith(prefix) ? value : `${prefix}${value}`;
 }
 
+/**
+ * 语言切换的滚动记忆：切到另一语言后回到原页面原位置。
+ * 存目标路径 + 滚动值，落地页首挂载时消费；hash 存在时不抢锚点定位。
+ */
+const LOCALE_SCROLL_KEY = 'xiaok-locale-switch-scroll';
+
+function saveScrollFor(targetPath: string) {
+  try {
+    sessionStorage.setItem(
+      LOCALE_SCROLL_KEY,
+      JSON.stringify({ path: targetPath, y: window.scrollY })
+    );
+  } catch {
+    // 存不了就算了，切换后回顶
+  }
+}
+
+function restoreSavedScroll(pathname: string) {
+  try {
+    const raw = sessionStorage.getItem(LOCALE_SCROLL_KEY);
+    sessionStorage.removeItem(LOCALE_SCROLL_KEY);
+    if (!raw || window.location.hash) {
+      return;
+    }
+    const saved = JSON.parse(raw) as { path?: string; y?: number };
+    if (saved.path === pathname && typeof saved.y === 'number') {
+      window.scrollTo(0, saved.y);
+    }
+  } catch {
+    // 解析失败不折腾
+  }
+}
+
 export function LanguageSwitcher({ locale }: { locale: AppLocale }) {
   const [ready, setReady] = useState(false);
   const location = useLocation();
 
-  useEffect(() => setReady(true), []);
+  useEffect(() => {
+    setReady(true);
+    restoreSavedScroll(location.pathname);
+  }, [location.pathname]);
 
   const suffix = `${withPrefix(location.searchStr, '?')}${withPrefix(
     location.hash,
@@ -70,7 +106,10 @@ export function LanguageSwitcher({ locale }: { locale: AppLocale }) {
             <DropdownMenuLinkItem
               key={option}
               data-locale={option}
-              href={`${localizedPath(option)}${suffix}`}
+              href={`${switchedPathname(location.pathname, option)}${suffix}`}
+              onClick={() =>
+                saveScrollFor(switchedPathname(location.pathname, option))
+              }
               aria-current={current ? 'page' : undefined}
             >
               <span className="w-7 text-xs font-black uppercase">

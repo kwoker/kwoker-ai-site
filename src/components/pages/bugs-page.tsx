@@ -1,4 +1,4 @@
-import { PageFooterNav, PageShell } from '@/components/pages/content-page';
+import { PageShell } from '@/components/pages/content-page';
 import { BrutalCard } from '@/components/ui/brutal-card';
 import { Tag } from '@/components/ui/tag';
 import { bugExhibits } from '@/content/bugs';
@@ -44,8 +44,6 @@ export function BugsPage({ locale }: { locale: AppLocale }) {
           </BrutalCard>
         ))}
       </div>
-
-      <PageFooterNav locale={locale} current="bugs" />
     </PageShell>
   );
 }

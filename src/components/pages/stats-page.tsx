@@ -1,4 +1,4 @@
-import { PageFooterNav, PageShell } from '@/components/pages/content-page';
+import { PageShell } from '@/components/pages/content-page';
 import { BrutalCard } from '@/components/ui/brutal-card';
 import { journalEntries } from '@/content/journal';
 import { services } from '@/content/services';
@@ -131,8 +131,6 @@ export function StatsPage({ locale }: { locale: AppLocale }) {
             : 'Recomputed from the git repo by a script on every deploy; nothing on this page is hand-filled.'}
         </p>
       </div>
-
-      <PageFooterNav locale={locale} current="stats" />
     </PageShell>
   );
 }

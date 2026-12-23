@@ -1,4 +1,4 @@
-import { PageFooterNav, PageShell } from '@/components/pages/content-page';
+import { PageShell } from '@/components/pages/content-page';
 import { BrutalCard } from '@/components/ui/brutal-card';
 import { journalEntries } from '@/content/journal';
 import {
@@ -107,8 +107,6 @@ export function ResumePage({ locale }: { locale: AppLocale }) {
           ))}
         </ul>
       </BrutalCard>
-
-      <PageFooterNav locale={locale} current="resume" />
     </PageShell>
   );
 }

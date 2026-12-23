@@ -22,6 +22,18 @@ export function localizedPagePath(locale: AppLocale, slug: string) {
   return locale === 'zh' ? `/${slug}` : `/en/${slug}`;
 }
 
+/**
+ * 语言切换的目标路径：同一路径在另一语言下的等价页（/tools ↔ /en/tools）。
+ * 之前只用 localizedPath，切语言会跳回对方主页，把当前页弄丢。
+ */
+export function switchedPathname(pathname: string, locale: AppLocale) {
+  const bare = pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+  if (locale === 'zh') {
+    return bare;
+  }
+  return bare === '/' ? '/en' : `/en${bare}`;
+}
+
 export const localeMeta = {
   en: { hreflang: 'en', label: 'EN', messageKey: 'language_english' },
   zh: { hreflang: 'zh-CN', label: '中', messageKey: 'language_chinese' },

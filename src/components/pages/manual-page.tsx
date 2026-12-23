@@ -1,4 +1,4 @@
-import { PageFooterNav, PageShell } from '@/components/pages/content-page';
+import { PageShell } from '@/components/pages/content-page';
 import { BrutalCard } from '@/components/ui/brutal-card';
 import { manualChapters } from '@/content/manual';
 import type { AppLocale } from '@/lib/locale';
@@ -56,8 +56,6 @@ export function ManualPage({ locale }: { locale: AppLocale }) {
           </BrutalCard>
         ))}
       </div>
-
-      <PageFooterNav locale={locale} current="notes" />
     </PageShell>
   );
 }

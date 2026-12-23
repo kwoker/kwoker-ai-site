@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PageFooterNav, PageShell } from '@/components/pages/content-page';
+import { PageShell } from '@/components/pages/content-page';
 import { BrutalCard } from '@/components/ui/brutal-card';
 import { type AppLocale, message } from '@/lib/locale';
 
@@ -137,8 +137,6 @@ export function ToolsPage({ locale }: { locale: AppLocale }) {
         <WeiboCounter locale={locale} />
         <JsonInliner locale={locale} />
       </div>
-
-      <PageFooterNav locale={locale} current="tools" />
     </PageShell>
   );
 }

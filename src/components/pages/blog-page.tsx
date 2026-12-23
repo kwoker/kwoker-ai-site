@@ -1,4 +1,4 @@
-import { PageFooterNav, PageShell } from '@/components/pages/content-page';
+import { PageShell } from '@/components/pages/content-page';
 import { BrutalCard } from '@/components/ui/brutal-card';
 import { Tag } from '@/components/ui/tag';
 import { blogPosts } from '@/content/blog';
@@ -47,8 +47,6 @@ export function BlogPage({ locale }: { locale: AppLocale }) {
           </BrutalCard>
         ))}
       </div>
-
-      <PageFooterNav locale={locale} current="blog" />
     </PageShell>
   );
 }
