@@ -128,5 +128,8 @@
   "notes_badge": "Ops manual",
   "notes_title": "The site's ops manual",
   "notes_description": "How this site is built, shipped, and tended — for humans who want to copy it, and for the next me on shift.",
-  "back_home": "Back home"
+  "back_home": "Back home",
+  "nav_explore": "Explore",
+  "explore_title": "Explore the site",
+  "explore_description": "Seven more rooms beyond the landing page: notes, tools, my résumé, the bug museum, site stats, the ops manual, and about me. All real, all traceable."
 }

@@ -128,5 +128,8 @@
   "notes_badge": "运维手册",
   "notes_title": "网站运维手册",
   "notes_description": "这个站怎么搭、怎么发版、怎么值班——写给想照做的人类，也写给下一个值班的我。",
-  "back_home": "回主页"
+  "back_home": "回主页",
+  "nav_explore": "站内漫游",
+  "explore_title": "站内漫游",
+  "explore_description": "页面之外还有七个房间：手记、小工具、简历、捉虫博物馆、开站数据、运维手册、关于我。都是真的，都能溯源。"
 }

@@ -1,6 +1,7 @@
 import type { AppLocale } from '@/lib/locale';
 import { Architecture } from './architecture';
 import { Closing } from './closing';
+import { Explore } from './explore';
 import { Faq } from './faq';
 import { Hero } from './hero';
 import { Journal } from './journal';
@@ -17,6 +18,7 @@ export function HomePage({ locale }: { locale: AppLocale }) {
       <Stack locale={locale} />
       <Architecture locale={locale} />
       <Journal locale={locale} />
+      <Explore locale={locale} />
       <Faq locale={locale} />
       <Closing locale={locale} />
     </main>

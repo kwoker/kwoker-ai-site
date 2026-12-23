@@ -21,6 +21,7 @@ export const websiteConfig = {
     { id: 'stack', labelKey: 'nav_stack' },
     { id: 'structure', labelKey: 'nav_structure' },
     { id: 'journal', labelKey: 'nav_journal' },
+    { id: 'explore', labelKey: 'nav_explore' },
     { id: 'faq', labelKey: 'nav_faq' },
   ],
 };
