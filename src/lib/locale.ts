@@ -18,6 +18,10 @@ export function localizedJournalPath(locale: AppLocale) {
   return locale === 'zh' ? '/journal' : '/en/journal';
 }
 
+export function localizedPagePath(locale: AppLocale, slug: string) {
+  return locale === 'zh' ? `/${slug}` : `/en/${slug}`;
+}
+
 export const localeMeta = {
   en: { hreflang: 'en', label: 'EN', messageKey: 'language_english' },
   zh: { hreflang: 'zh-CN', label: '中', messageKey: 'language_chinese' },

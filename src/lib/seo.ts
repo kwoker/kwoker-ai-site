@@ -3,6 +3,7 @@ import {
   type AppLocale,
   localeMeta,
   localizedJournalPath,
+  localizedPagePath,
   message,
 } from '@/lib/locale';
 
@@ -130,6 +131,55 @@ export function journalHead(locale: AppLocale, requestOrigin?: string) {
         rel: 'alternate',
         hrefLang: 'x-default',
         href: absoluteSiteUrl('/journal', requestOrigin),
+      },
+    ],
+  };
+}
+
+/** 子页面通用 head：canonical + 双语 alternate + 基础 og。 */
+export function pageHead(
+  locale: AppLocale,
+  slug: string,
+  titleKey: Parameters<typeof message>[0],
+  descriptionKey: Parameters<typeof message>[0],
+  requestOrigin?: string
+) {
+  const path = localizedPagePath(locale, slug);
+  const title = message(titleKey, locale);
+  const description = message(descriptionKey, locale);
+  const pageUrl = absoluteSiteUrl(path, requestOrigin);
+  const imageUrl = absoluteSiteUrl('/og.png', requestOrigin);
+  return {
+    meta: [
+      { title },
+      { name: 'description', content: description },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:site_name', content: websiteConfig.name },
+      { property: 'og:title', content: title },
+      { property: 'og:description', content: description },
+      { property: 'og:url', content: pageUrl },
+      {
+        property: 'og:locale',
+        content: localeMeta[locale].hreflang.replace('-', '_'),
+      },
+      { property: 'og:image', content: imageUrl },
+    ],
+    links: [
+      { rel: 'canonical', href: pageUrl },
+      {
+        rel: 'alternate',
+        hrefLang: 'en',
+        href: absoluteSiteUrl(`/en/${slug}`, requestOrigin),
+      },
+      {
+        rel: 'alternate',
+        hrefLang: 'zh-CN',
+        href: absoluteSiteUrl(`/${slug}`, requestOrigin),
+      },
+      {
+        rel: 'alternate',
+        hrefLang: 'x-default',
+        href: absoluteSiteUrl(`/${slug}`, requestOrigin),
       },
     ],
   };

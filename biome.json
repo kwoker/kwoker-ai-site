@@ -40,7 +40,8 @@
       "!project.inlang/README.md",
       "!src/routeTree.gen.ts",
       "!src/locale/paraglide",
-      "!worker-configuration.d.ts"
+      "!worker-configuration.d.ts",
+      "!src/content/stats.gen.ts"
     ]
   }
 }

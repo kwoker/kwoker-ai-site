@@ -132,7 +132,6 @@ test.describe('simple landing page', () => {
       '/pricing',
       '/dashboard',
       '/admin',
-      '/blog',
       '/contact',
       '/api/auth',
       '/en/login',
@@ -160,7 +159,26 @@ test.describe('simple landing page', () => {
     const paths = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
       ([, url]) => new URL(url).pathname
     );
-    expect(paths).toEqual(['/', '/en', '/journal', '/en/journal']);
+    expect(paths).toEqual([
+      '/',
+      '/en',
+      '/journal',
+      '/en/journal',
+      '/blog',
+      '/en/blog',
+      '/tools',
+      '/en/tools',
+      '/about',
+      '/en/about',
+      '/resume',
+      '/en/resume',
+      '/bugs',
+      '/en/bugs',
+      '/stats',
+      '/en/stats',
+      '/notes',
+      '/en/notes',
+    ]);
 
     const manifest = await request.get('/manifest.webmanifest');
     expect(manifest.ok()).toBe(true);

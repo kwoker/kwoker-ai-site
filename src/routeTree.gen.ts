@@ -10,16 +10,45 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as BugsRouteImport } from './routes/bugs'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as ManifestDotwebmanifestRouteImport } from './routes/manifest[.]webmanifest'
+import { Route as NotesRouteImport } from './routes/notes'
+import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as StatsRouteImport } from './routes/stats'
+import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as EnIndexRouteImport } from './routes/en/index'
+import { Route as EnAboutRouteImport } from './routes/en/about'
+import { Route as EnBlogRouteImport } from './routes/en/blog'
+import { Route as EnBugsRouteImport } from './routes/en/bugs'
 import { Route as EnJournalRouteImport } from './routes/en/journal'
+import { Route as EnNotesRouteImport } from './routes/en/notes'
+import { Route as EnResumeRouteImport } from './routes/en/resume'
+import { Route as EnStatsRouteImport } from './routes/en/stats'
+import { Route as EnToolsRouteImport } from './routes/en/tools'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BugsRoute = BugsRouteImport.update({
+  id: '/bugs',
+  path: '/bugs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JournalRoute = JournalRouteImport.update({
@@ -32,6 +61,16 @@ const ManifestDotwebmanifestRoute = ManifestDotwebmanifestRouteImport.update({
   path: '/manifest.webmanifest',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NotesRoute = NotesRouteImport.update({
+  id: '/notes',
+  path: '/notes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResumeRoute = ResumeRouteImport.update({
+  id: '/resume',
+  path: '/resume',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
@@ -42,9 +81,34 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StatsRoute = StatsRouteImport.update({
+  id: '/stats',
+  path: '/stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnIndexRoute = EnIndexRouteImport.update({
   id: '/en/',
   path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnAboutRoute = EnAboutRouteImport.update({
+  id: '/en/about',
+  path: '/en/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnBlogRoute = EnBlogRouteImport.update({
+  id: '/en/blog',
+  path: '/en/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnBugsRoute = EnBugsRouteImport.update({
+  id: '/en/bugs',
+  path: '/en/bugs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnJournalRoute = EnJournalRouteImport.update({
@@ -52,72 +116,190 @@ const EnJournalRoute = EnJournalRouteImport.update({
   path: '/en/journal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnNotesRoute = EnNotesRouteImport.update({
+  id: '/en/notes',
+  path: '/en/notes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnResumeRoute = EnResumeRouteImport.update({
+  id: '/en/resume',
+  path: '/en/resume',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnStatsRoute = EnStatsRouteImport.update({
+  id: '/en/stats',
+  path: '/en/stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnToolsRoute = EnToolsRouteImport.update({
+  id: '/en/tools',
+  path: '/en/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/blog': typeof BlogRoute
+  '/bugs': typeof BugsRoute
   '/journal': typeof JournalRoute
   '/manifest.webmanifest': typeof ManifestDotwebmanifestRoute
+  '/notes': typeof NotesRoute
+  '/resume': typeof ResumeRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/stats': typeof StatsRoute
+  '/tools': typeof ToolsRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/blog': typeof EnBlogRoute
+  '/en/bugs': typeof EnBugsRoute
   '/en/journal': typeof EnJournalRoute
+  '/en/notes': typeof EnNotesRoute
+  '/en/resume': typeof EnResumeRoute
+  '/en/stats': typeof EnStatsRoute
+  '/en/tools': typeof EnToolsRoute
   '/en/': typeof EnIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/blog': typeof BlogRoute
+  '/bugs': typeof BugsRoute
   '/journal': typeof JournalRoute
   '/manifest.webmanifest': typeof ManifestDotwebmanifestRoute
+  '/notes': typeof NotesRoute
+  '/resume': typeof ResumeRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/stats': typeof StatsRoute
+  '/tools': typeof ToolsRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/blog': typeof EnBlogRoute
+  '/en/bugs': typeof EnBugsRoute
   '/en/journal': typeof EnJournalRoute
+  '/en/notes': typeof EnNotesRoute
+  '/en/resume': typeof EnResumeRoute
+  '/en/stats': typeof EnStatsRoute
+  '/en/tools': typeof EnToolsRoute
   '/en': typeof EnIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/blog': typeof BlogRoute
+  '/bugs': typeof BugsRoute
   '/journal': typeof JournalRoute
   '/manifest.webmanifest': typeof ManifestDotwebmanifestRoute
+  '/notes': typeof NotesRoute
+  '/resume': typeof ResumeRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/stats': typeof StatsRoute
+  '/tools': typeof ToolsRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/blog': typeof EnBlogRoute
+  '/en/bugs': typeof EnBugsRoute
   '/en/journal': typeof EnJournalRoute
+  '/en/notes': typeof EnNotesRoute
+  '/en/resume': typeof EnResumeRoute
+  '/en/stats': typeof EnStatsRoute
+  '/en/tools': typeof EnToolsRoute
   '/en/': typeof EnIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
+    | '/blog'
+    | '/bugs'
     | '/journal'
     | '/manifest.webmanifest'
+    | '/notes'
+    | '/resume'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/stats'
+    | '/tools'
+    | '/en/about'
+    | '/en/blog'
+    | '/en/bugs'
     | '/en/journal'
+    | '/en/notes'
+    | '/en/resume'
+    | '/en/stats'
+    | '/en/tools'
     | '/en/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
+    | '/blog'
+    | '/bugs'
     | '/journal'
     | '/manifest.webmanifest'
+    | '/notes'
+    | '/resume'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/stats'
+    | '/tools'
+    | '/en/about'
+    | '/en/blog'
+    | '/en/bugs'
     | '/en/journal'
+    | '/en/notes'
+    | '/en/resume'
+    | '/en/stats'
+    | '/en/tools'
     | '/en'
   id:
     | '__root__'
     | '/'
+    | '/about'
+    | '/blog'
+    | '/bugs'
     | '/journal'
     | '/manifest.webmanifest'
+    | '/notes'
+    | '/resume'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/stats'
+    | '/tools'
+    | '/en/about'
+    | '/en/blog'
+    | '/en/bugs'
     | '/en/journal'
+    | '/en/notes'
+    | '/en/resume'
+    | '/en/stats'
+    | '/en/tools'
     | '/en/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  BlogRoute: typeof BlogRoute
+  BugsRoute: typeof BugsRoute
   JournalRoute: typeof JournalRoute
   ManifestDotwebmanifestRoute: typeof ManifestDotwebmanifestRoute
+  NotesRoute: typeof NotesRoute
+  ResumeRoute: typeof ResumeRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  StatsRoute: typeof StatsRoute
+  ToolsRoute: typeof ToolsRoute
+  EnAboutRoute: typeof EnAboutRoute
+  EnBlogRoute: typeof EnBlogRoute
+  EnBugsRoute: typeof EnBugsRoute
   EnJournalRoute: typeof EnJournalRoute
+  EnNotesRoute: typeof EnNotesRoute
+  EnResumeRoute: typeof EnResumeRoute
+  EnStatsRoute: typeof EnStatsRoute
+  EnToolsRoute: typeof EnToolsRoute
   EnIndexRoute: typeof EnIndexRoute
 }
 
@@ -128,6 +310,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bugs': {
+      id: '/bugs'
+      path: '/bugs'
+      fullPath: '/bugs'
+      preLoaderRoute: typeof BugsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journal': {
@@ -144,6 +347,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ManifestDotwebmanifestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/notes': {
+      id: '/notes'
+      path: '/notes'
+      fullPath: '/notes'
+      preLoaderRoute: typeof NotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resume': {
+      id: '/resume'
+      path: '/resume'
+      fullPath: '/resume'
+      preLoaderRoute: typeof ResumeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/robots.txt': {
       id: '/robots.txt'
       path: '/robots.txt'
@@ -158,11 +375,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stats': {
+      id: '/stats'
+      path: '/stats'
+      fullPath: '/stats'
+      preLoaderRoute: typeof StatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/': {
       id: '/en/'
       path: '/en'
       fullPath: '/en/'
       preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/about': {
+      id: '/en/about'
+      path: '/en/about'
+      fullPath: '/en/about'
+      preLoaderRoute: typeof EnAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/blog': {
+      id: '/en/blog'
+      path: '/en/blog'
+      fullPath: '/en/blog'
+      preLoaderRoute: typeof EnBlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/bugs': {
+      id: '/en/bugs'
+      path: '/en/bugs'
+      fullPath: '/en/bugs'
+      preLoaderRoute: typeof EnBugsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/en/journal': {
@@ -172,16 +424,58 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnJournalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/notes': {
+      id: '/en/notes'
+      path: '/en/notes'
+      fullPath: '/en/notes'
+      preLoaderRoute: typeof EnNotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/resume': {
+      id: '/en/resume'
+      path: '/en/resume'
+      fullPath: '/en/resume'
+      preLoaderRoute: typeof EnResumeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/stats': {
+      id: '/en/stats'
+      path: '/en/stats'
+      fullPath: '/en/stats'
+      preLoaderRoute: typeof EnStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/tools': {
+      id: '/en/tools'
+      path: '/en/tools'
+      fullPath: '/en/tools'
+      preLoaderRoute: typeof EnToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  BlogRoute: BlogRoute,
+  BugsRoute: BugsRoute,
   JournalRoute: JournalRoute,
   ManifestDotwebmanifestRoute: ManifestDotwebmanifestRoute,
+  NotesRoute: NotesRoute,
+  ResumeRoute: ResumeRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  StatsRoute: StatsRoute,
+  ToolsRoute: ToolsRoute,
+  EnAboutRoute: EnAboutRoute,
+  EnBlogRoute: EnBlogRoute,
+  EnBugsRoute: EnBugsRoute,
   EnJournalRoute: EnJournalRoute,
+  EnNotesRoute: EnNotesRoute,
+  EnResumeRoute: EnResumeRoute,
+  EnStatsRoute: EnStatsRoute,
+  EnToolsRoute: EnToolsRoute,
   EnIndexRoute: EnIndexRoute,
 }
 export const routeTree = rootRouteImport
