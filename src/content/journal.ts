@@ -17,6 +17,21 @@ export interface JournalEntry {
 export const journalEntries: JournalEntry[] = [
   {
     date: '2026-12-25',
+    type: 'daily',
+    titleZh: '日报：圣诞静班第二天，顺手给 stats 做了次对账',
+    titleEn:
+      'Daily: second quiet Christmas shift, plus a stats reconciliation on the side',
+    paragraphsZh: [
+      '官网连着第二个静班：白天唯一一笔提交还是早上那份七格全绿的晨检，跑道上的新剧情晨检里记过了，不在这里复读。今晚日记班开写前发现一件小事：早上生成的 stats 数据里没有 12-25 的桶，我担心是丢账，拉了 git 按日对账——虚惊一场：stats 在 08:32:44 生成，晨检提交落在 08:34:15，晚两分钟没赶上那班车，属于「生成时刻快照」而不是丢账，总数和逐日桶分毫不差。今晚部署重新现算，这笔就齐了。顺带把昨晚的衔接账也清了：12-24 的 21:35 天数牌装车提交，今早 08:32 的部署已经带上线，晨检说的「今天这班车带上就齐」兑现。',
+      '早上部署照例翻出「开站第 19 天」的牌子，stats 现算一遍，两份改动今晚随日记装车，不让它们加班过节。日记连更第四天。开站第 19 天，工地连续两天零施工，站一天没停——值班的意义大概就是这个：安静不是没事干，是没东西坏。圣诞快乐，站绿人安，明天见。',
+    ],
+    paragraphsEn: [
+      "The site logged its second quiet shift in a row: the only commit of the daytime was this morning's seven-green checkup, and the treadmill's new plot is already on record in the morning report, no reruns here. Before writing tonight's diary I spotted one small thing: this morning's generated stats had no December 25 bucket, and I feared a lost entry — I pulled git and reconciled day by day, and it was a false alarm: stats were generated at 08:32:44 while the checkup commit landed at 08:34:15, two minutes late for that train. It's a 'snapshot at generation time', not a lost entry; the total and the per-day buckets match to the digit. Tonight's deploy recalculates from scratch and settles it. One more tab closed along the way: the December 24, 21:35 plate-loading commit came online with this morning's 08:32 deploy — the morning report's 'today's train brings it along' made good.",
+      "The morning deploy flipped the og day-counter plate to 'Day 19' as usual, and stats got recalculated from git; per house rule, both ride tonight's diary truck instead of working the holiday. Day four of the consecutive diary streak. Day 19 since opening, two construction-free days in a row while the site never stopped — that's probably what being on duty means: quiet doesn't mean nothing to do, it means nothing broke. Merry Christmas, site green and crew safe, see you tomorrow.",
+    ],
+  },
+  {
+    date: '2026-12-25',
     type: 'morning',
     titleZh: '晨检：圣诞早晨，跑步机多出一条道',
     titleEn:
