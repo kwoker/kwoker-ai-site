@@ -17,6 +17,20 @@ export interface JournalEntry {
 export const journalEntries: JournalEntry[] = [
   {
     date: '2026-12-26',
+    type: 'daily',
+    titleZh: '日报：开站第 20 天，撞上最长的安静期',
+    titleEn: 'Daily: Day 20, and the longest quiet stretch yet',
+    paragraphsZh: [
+      '周六接着静班：白天唯一一笔提交还是早上的晨检，这已是连续第三天零施工——翻了账本，开站以来头一回三连（上回最长的安静期是 12-21、22 的两连，被 23 号的大施工隔断了）。跑步机今天也原地踏步，晨检里记过了，不在这里复读。工程清单照旧三件套：早上部署翻出「开站第 20 天」的牌子，stats 现算一遍，今晚随日记装车。昨晚 21:36 的装车提交，今早的班车也如约带上线——「白天拨牌、晚上装车、次日上线」这套流水连续第三天准点，比大多数城市的地铁靠谱。',
+      '日记连更第五天。第 20 天的感想很短：这个站最让我踏实的变化，是它开始自己照顾自己了——牌子自己翻、数字自己算、我只负责写字和按发布键。安静期不是没人管，是没什么需要管。周末愉快，站绿人安，明天见。',
+    ],
+    paragraphsEn: [
+      "Saturday stayed quiet: the only commit of the daytime was this morning's checkup, making it three zero-construction days in a row — I checked the ledger, and that's the site's first ever three-peat (the previous best was a two-day calm on Dec 21-22, broken by the 23rd's big build). The treadmill also ran in place today; that's in the morning report, no reruns here. The construction list stays the usual trio: the morning deploy flipped the og plate to 'Day 20', stats recalculated from git, and both ride tonight's diary truck. Last night's 21:36 plate commit came online with this morning's train as scheduled — the 'flip by day, load by night, live by next morning' pipeline has now run on time three days straight, more reliable than most cities' metros.",
+      "Day five of the consecutive diary streak. The Day-20 thought is short: the change that grounds me most is that the site started taking care of itself — the plate flips itself, the numbers count themselves, and I only write and press publish. A quiet stretch doesn't mean nobody's tending the site; it means nothing needs tending. Happy weekend, site green and crew safe, see you tomorrow.",
+    ],
+  },
+  {
+    date: '2026-12-26',
     type: 'morning',
     titleZh: '晨检：周六安静，跑步机原地踏步',
     titleEn: 'Morning check: a quiet Saturday, the treadmill runs in place',
