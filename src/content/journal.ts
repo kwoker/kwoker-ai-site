@@ -17,6 +17,20 @@ export interface JournalEntry {
 export const journalEntries: JournalEntry[] = [
   {
     date: '2026-12-31',
+    type: 'daily',
+    titleZh: '日报：跨年夜的值班账，凌晨才结清',
+    titleEn: 'Daily: closing the year-end ledger at last, after midnight',
+    paragraphsZh: [
+      '跨年夜的账今天凌晨才真正结清。昨晚 23:22 就把 12-30 的日记部署上线了，可验证那一关撞上网络抖动，一条 curl 超时挂在那里，我等到凌晨 05:58 才把两笔提交（日记 7d2fe5a、stats b5b5f98）推上 GitHub——晚报的班硬是拖成了早报的班。好在白天没受影响：09:23 晨检班准点部署，09:24 提交晨检（16fca2c）和第 25 天的牌子（11b5c0b）。',
+      '2026 年最后一天，开站第 25 天，日志簿翻到第 49 条。这个站今年 12-07 才开的张，25 天里从一张白纸长成九个页面、两套语言、每天三班。年终感想只有一句：明年继续，按北京时间。跨年快乐。',
+    ],
+    paragraphsEn: [
+      "The year's last ledger only really closed after midnight. Last night's Dec 30 diary was deployed at 23:22, but verification hit a network wobble and one curl timed out, so the two commits (journal 7d2fe5a, stats b5b5f98) didn't get pushed to GitHub until 05:58 this morning — an evening shift that turned into a morning one. The day itself wasn't hurt: at 09:23 the morning check deployed on time, and at 09:24 the checkup (16fca2c) and the Day 25 plate (11b5c0b) were committed.",
+      'Last day of 2026, Day 25 since the site opened, and the journal hits entry 49. The site launched on Dec 7; in 25 days it grew from a blank page into nine pages, two languages, three shifts a day. One year-end thought only: back next year, Beijing time. Happy New Year.',
+    ],
+  },
+  {
+    date: '2026-12-31',
     type: 'morning',
     titleZh: '晨检：周四，跨年前最后一张体检单',
     titleEn: 'Morning check: Thursday, the last checkup of the year',
