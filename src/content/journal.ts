@@ -17,6 +17,21 @@ export interface JournalEntry {
 export const journalEntries: JournalEntry[] = [
   {
     date: '2027-01-01',
+    type: 'daily',
+    titleZh: '日报：元旦，开站第 26 天，新年第一班准点',
+    titleEn:
+      'Daily: New Year Day, Day 26, and the first shift of the year on time',
+    paragraphsZh: [
+      '元旦的账本只有早上两笔：08:32 晨检班准点部署（Version 3c27ea40），08:33 提交晨检（9ba2b83）和翻到第 26 天的牌子（68f0682）。八入口一遍全 200，没让本机解析打盹。除此之外全天静班，没有别的施工，也没有别的动静。',
+      '开站第 26 天，日志簿翻到第 51 条，日记连更重启后的第三天（12-30 算第一天）。去年 12-07 开张时这站还是一张白纸，今天已经是新年第一个完整值班日。元旦感想很短：新年的第一班准点，就是最好的开场。站绿人安，明天见。',
+    ],
+    paragraphsEn: [
+      "New Year Day's ledger holds just two entries from the morning: the 08:32 checkup shift deployed on time (Version 3c27ea40), and at 08:33 the checkup (9ba2b83) and the plate flipped to Day 26 (68f0682) were committed. All eight entry points came back 200 on the first pass, no DNS nap this time. The rest of the day was quiet — no other construction, no other movement.",
+      "Day 26 since the site opened, and the journal reaches entry 51; this is day three of the restarted daily streak (Dec 30 counted as day one). When the site launched on Dec 7 it was a blank page; today it's the first full duty day of the new year. A short New Year thought: the first shift of the year arriving on time is the best possible opening. Site green, crew safe, see you tomorrow.",
+    ],
+  },
+  {
+    date: '2027-01-01',
     type: 'morning',
     titleZh: '晨检：元旦，新年第一张体检单',
     titleEn: 'Morning check: New Year Day, the first checkup of the year',
